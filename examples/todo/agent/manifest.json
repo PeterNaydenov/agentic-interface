@@ -87,7 +87,8 @@
         "todos.setCompleted"
       ],
       "views": [
-        "views.todoRow"
+        "views.todoRow",
+        "views.todoList"
       ]
     },
     {
@@ -107,7 +108,83 @@
       "summary": "Match a row by saved ID. The checkbox shows completed and the text shows title. Today and Tomorrow use UTC.",
       "related": [
         "models.todo",
-        "todos.setCompleted"
+        "todos.setCompleted",
+        "views.todoList"
+      ]
+    },
+    {
+      "id": "views.todoList",
+      "kind": "view",
+      "summary": "Render a read-only task list with Daybook styling. Choose a filter (default All) or ordered task IDs.",
+      "binding": "taskSnapshot",
+      "input": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "enum": [
+                  "All",
+                  "Open",
+                  "Completed"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "ids"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "const": "html"
+          },
+          "readOnly": {
+            "const": true
+          },
+          "html": {
+            "type": "string"
+          },
+          "css": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "format",
+          "readOnly",
+          "html",
+          "css",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "related": [
+        "models.todo",
+        "todos.items",
+        "views.todoRow"
       ]
     },
     {
@@ -174,7 +251,8 @@
       "remote": false,
       "related": [
         "models.todo",
-        "todos.filter"
+        "todos.filter",
+        "views.todoList"
       ]
     },
     {

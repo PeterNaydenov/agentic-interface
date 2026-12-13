@@ -58,7 +58,8 @@ export async function connect(list, filter, release) {
   }
   if (
     entries.get('todos.items')?.binding !== 'items' ||
-    entries.get('todos.countDueThisWeek')?.binding !== 'weekly'
+    entries.get('todos.countDueThisWeek')?.binding !== 'weekly' ||
+    entries.get('views.todoList')?.binding !== 'taskSnapshot'
   )
     throw new Error('incompatible_binding')
 
@@ -148,7 +149,9 @@ export async function connect(list, filter, release) {
         summary: manifest.summary,
         filter: filter(),
         place: document.querySelector('#editor form') ? 'editor' : 'places.list',
-        entries: manifest.entries.map(({ id, kind, summary }) => ({ id, kind, summary }))
+        entries: manifest.entries.map(({ id, kind, summary, binding }) =>
+          kind === 'view' && binding ? { id, kind, summary, renderable: true } : { id, kind, summary }
+        )
       }
     },
     async describe(id) {
@@ -163,6 +166,31 @@ export async function connect(list, filter, release) {
       }
       if (id === 'todos.countDueThisWeek') return exact(input) ? weekly(list.items()) : error('invalid')
       return error(entries.has(id) ? 'not_query' : 'unknown_id')
+    },
+    async render(id, input = {}) {
+      if (!entries.has(id)) return error('unknown_id')
+      if (id !== 'views.todoList') return error('not_renderable')
+      const selected = exact(input, 'ids')
+      if (selected) {
+        const ids = input.ids
+        if (
+          !Array.isArray(ids) ||
+          !ids.length ||
+          !ids.every((key) => typeof key === 'string' && key) ||
+          new Set(ids).size !== ids.length
+        )
+          return error('invalid')
+      } else if (!exact(input) && !validFilter(input)) return error('invalid')
+
+      const { snapshot } = await import('./snapshot.js')
+      if (closed) return error('closed')
+      const items = list.items()
+      if (!selected)
+        return snapshot(filtered(items, input.filter ?? 'All'), input.filter ?? 'All', false)
+      const byId = new Map(items.map((item) => [item.id, item]))
+      const rows = input.ids.map((key) => byId.get(key))
+      if (rows.some((row) => !row)) return error('missing')
+      return snapshot(rows, null, true)
     },
     run,
     status: (id) => requests.get(id) ?? error('unknown_request'),

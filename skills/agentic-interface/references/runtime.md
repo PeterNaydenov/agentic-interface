@@ -21,6 +21,7 @@ be able to use it from the URL alone.
 | `overview()` | Return purpose, place and a short index including off-screen tasks. |
 | `describe(id)` | Retrieve one entry, related IDs and eligibility. No business reads. |
 | `read(id, input)` | Explicit authorized query or state read. |
+| `render(viewId, input)` (optional) | Return a read-only presentation of permitted data without changing the app. |
 | `run(id, input, mode)` | Request exactly `direct` or `guided` for an operation. |
 | `status(requestId)` | Resolve progress, current guided step, or final evidence without repeating a write. |
 | `close()` | Invalidate calls and release agent observers. |
@@ -43,3 +44,19 @@ of course. Never silently change mode or submit on the user's behalf during
 a walkthrough. Correlate success to that submission, including duplicate
 titles. Wait for persistence and verify the resulting state. On an uncertain
 timeout reconcile before retrying. Close on sign-out or identity change.
+
+## Optional presentation
+
+Advertise supported views with `renderable: true` in the overview. A view
+with a binding declares its input and result schemas. Accept a narrow filter
+or selected IDs, validate them, and resolve records under the same access
+rules as a read. Keep render functions and template source inside the app.
+Reuse the app's data mapping and compiled template in a detached fragment.
+Load snapshot-only resources on demand. Rendering must leave the current
+screen, selection and stored data unchanged.
+
+For HTML use `{format: "html", readOnly: true, html, css, text}`. Escape field
+values. Export only scoped styles, packaged art and inert markup with no
+active controls, scripts, external requests or unnecessary internal IDs.
+Provide a useful plain-text equivalent. The host must isolate and sanitize
+the result or use text. Test hostile strings, empty results and missing IDs.

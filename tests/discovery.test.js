@@ -24,6 +24,10 @@ test('operating skill discovers by URL, activates only on request, and reuses th
   const info = await page.evaluate(connect)
   assert.equal(info.connected, true)
   assert.equal(info.app, 'daybook')
+  assert.deepEqual(
+    info.views.map((view) => view.id),
+    ['views.todoList']
+  )
   assert.deepEqual(await page.evaluate(connect), info)
   assert.equal(approvals, 1)
   assert.equal(requests.filter((path) => path.includes('manifest-')).length, 1)
@@ -72,6 +76,7 @@ test('the same operating skill discovers an unrelated app from its live catalog'
   const catalog = await page.evaluate(connect)
   assert.equal(catalog.app, 'library')
   assert.deepEqual(catalog.tasks, [query])
+  assert.deepEqual(catalog.views, [])
   const result = await page.evaluate(async (key) => {
     const s = await window.provideAgent()
     const task = await s.describe(key)

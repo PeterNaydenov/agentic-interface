@@ -42,6 +42,8 @@ library authoring, component design, or code tightly coupled to a screen.
    instances. Choose a host the user can actually access. Document activation,
    the first discovery call and one working interaction. Avoid vendor SDK
    dependencies in the contract.
+   When a result benefits from the app's visual design, expose an optional
+   read-only view using the app's own renderer and a scoped subset of its CSS.
 5. Run [verification](references/verification.md) against the production build.
    Check the manifest with the bundled checker when Node is available. Report
    the tasks and modes verified, any missing evidence, and how to reproduce.

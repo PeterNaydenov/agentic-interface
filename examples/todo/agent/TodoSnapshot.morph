@@ -1,0 +1,13 @@
+<section class="daybook-snapshot">
+  <header>
+    <div>Daybook · {{ date : escapeHtml }}</div>
+    <h2>{{ heading : escapeHtml }}</h2>
+  </header>
+  <div class="daybook-tasks"></div>
+</section>
+<script>
+import { escapeHtml } from '@peter.naydenov/morph'
+</script>
+<script type="application/json">
+{ "date": "Dec 13", "heading": "5 open tasks" }
+</script>

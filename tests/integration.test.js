@@ -60,7 +60,7 @@ test('ordinary production use, denied access, concurrent activation and teardown
   assert.equal(requests.filter((r) => r.includes('manifest-')).length, 1)
   const overview = await call('overview')
   assert.equal(overview.filter, 'Completed')
-  assert.equal(overview.entries.length, 13)
+  assert.equal(overview.entries.length, 14)
   assert.equal((await call('describe', 'models.todo')).relationships[0].target, 'models.list')
   assert(!requests.some((r) => r.includes('create-')))
   assert.equal((await call('describe', 'guides.createTodo')).steps.length, 4)
@@ -234,4 +234,57 @@ test('incompatible bindings fail activation and page exit releases guided work',
   assert.equal((await call('overview')).code, 'closed')
   await connect()
   assert.equal((await call('status', guide.requestId)).code, 'unknown_request')
+})
+
+test('render reuses the app templates without changing the filter or exposing live controls', async (t) => {
+  const { page, connect, call, button, requests, finish } = await open(t)
+  await button('Completed').click()
+  await connect()
+  const view = (await call('overview')).entries.find((entry) => entry.renderable)
+  assert.equal(view.kind, 'view')
+  assert.equal((await call('describe', view.id)).binding, 'taskSnapshot')
+  const render = (input) => call('render', view.id, input)
+  assert.equal((await call('render', 'views.todoRow', {})).code, 'not_renderable')
+  assert.equal((await call('render', 'unknown', {})).code, 'unknown_id')
+  for (const input of [{ filter: 'bogus' }, { ids: [] }, { ids: ['a', 'a'] }, { html: '<b>' }, null]) {
+    assert.equal((await render(input)).code, 'invalid')
+  }
+  assert(!requests.some((r) => r.includes('snapshot-')))
+  const original = await page.locator('#list .title').allTextContents()
+  const result = await render({ filter: 'Open' })
+  assert.equal(result.readOnly, true)
+  assert.equal(result.format, 'html')
+  assert.match(result.css, /daybook-tasks/)
+  assert.match(result.css, /data:image\/svg\+xml;base64,/)
+  assert.doesNotMatch(result.css, /https?:|@import/)
+  assert.doesNotMatch(result.html, /data-id=|<script/)
+  assert.deepEqual(await page.locator('#list .title').allTextContents(), original)
+  assert.equal((await call('overview')).filter, 'Completed')
+  assert.equal(requests.filter((r) => r.endsWith('/api/todos')).length, 1)
+  const rows = await call('read', 'todos.items', { filter: 'Open' })
+  const detached = await page.context().browser().newPage()
+  await detached.setContent('<style>' + result.css + '</style>' + result.html)
+  assert.deepEqual(
+    await detached.locator('.title').allTextContents(),
+    rows.map((row) => row.title)
+  )
+  assert.equal(await detached.locator('input:disabled').count(), rows.length)
+  assert.equal(
+    await detached
+      .locator('li')
+      .first()
+      .evaluate((e) => getComputedStyle(e).display),
+    'flex'
+  )
+  assert.equal((await render({ ids: ['missing'] })).code, 'missing')
+  const title = '<img src=x onerror=alert(1)> & </style>'
+  const save = await finish(await call('run', 'todos.create', { title }, 'direct'))
+  const selected = await render({ ids: [save.result.id, rows[0].id] })
+  await detached.setContent(selected.html)
+  assert.deepEqual(await detached.locator('.title').allTextContents(), [title, rows[0].title])
+  assert.equal(await detached.locator('img,script,style').count(), 0)
+  assert(selected.text.includes(title))
+  assert.equal(requests.filter((r) => r.includes('snapshot-')).length, 1)
+  await call('close')
+  assert.equal((await render({})).code, 'closed')
 })

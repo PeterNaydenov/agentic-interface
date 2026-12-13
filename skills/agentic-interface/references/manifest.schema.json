@@ -345,6 +345,24 @@
               "steps"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "view"
+              }
+            },
+            "required": [
+              "binding"
+            ]
+          },
+          "then": {
+            "required": [
+              "input",
+              "result"
+            ]
+          }
         }
       ]
     }

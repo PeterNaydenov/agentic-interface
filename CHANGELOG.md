@@ -7,6 +7,9 @@ version. See the [migration guide](MIGRATION.md) for compatibility.
 
 ### Added
 
+- Optional `render(viewId, input)` for app-styled, read-only snapshots and
+  text alternatives. Daybook supports filters and ordered task IDs.
+
 - Separate `use-agentic-interface` skill for URL discovery, session verification
   and task execution using the connected app's own catalog.
 - Tests that exercise the operating instructions and an optional local

@@ -1,8 +1,7 @@
 import { shortcuts, pluginKey } from '@peter.naydenov/shortcuts'
-import TodoList from './TodoList.morph'
-import TodoRow from './TodoRow.morph'
+import { taskView } from './task-view.js'
 import TodoForm from './TodoForm.morph'
-import { calendarDay, filtered } from './model.js'
+import { filtered } from './model.js'
 import { createList } from './list.js'
 
 const element = (selector) => document.querySelector(selector)
@@ -21,29 +20,13 @@ element('time').textContent = now.toLocaleDateString('en-US', {
   timeZone: 'UTC'
 })
 
-function due(date) {
-  if (!date) return ''
-  if (date === calendarDay(now)) return 'Today'
-  if (date === calendarDay(now, 1)) return 'Tomorrow'
-  return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
-}
-
 function render() {
   const items = list.items()
   const done = items.filter((item) => item.completed).length
   element('#progress').textContent = done + ' of ' + items.length + ' completed'
   element('progress').max = items.length || 1
   element('progress').value = done
-  const rows = filtered(items, filter()).map((item) =>
-    TodoRow('render', {
-      ...item,
-      date: due(item.dueDate)
-    })
-  )
-  element('#list').innerHTML = rows.length
-    ? TodoList('render', {})
-    : '<p class="empty">No tasks in this view.</p>'
-  if (rows.length) element('#list ul').innerHTML = rows.join('')
+  element('#list').replaceChildren(taskView(filtered(items, filter())))
 }
 
 function openEditor() {

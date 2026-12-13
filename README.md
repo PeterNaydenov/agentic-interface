@@ -170,6 +170,26 @@ await agent.describe('models.todo')
 await agent.read('todos.countDueThisWeek', {})
 ```
 
+### Show the app's own presentation
+
+Ask the operating agent to “Show my open tasks here using the app's style.”
+A host with an isolated HTML renderer can display a read-only snapshot.
+The app renders its own Morph templates and returns scoped styles plus a
+plain-text fallback. This leaves the current filter and records unchanged.
+
+```js
+const view = (await agent.overview()).entries.find(entry => entry.renderable)
+await agent.describe(view.id)
+const card = await agent.render(view.id, { filter: 'Open' })
+card.text
+```
+
+Daybook also accepts `{ ids: [firstId, secondId] }` in place of a filter.
+Use task IDs returned by `todos.items`. The app resolves them in the supplied
+order. Always treat app-provided HTML and CSS as untrusted host input.
+
+### Operate directly or follow a guide
+
 For direct creation, keep the form closed. The save persists even when
 the visible filter hides open tasks.
 

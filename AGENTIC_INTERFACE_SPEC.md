@@ -386,9 +386,15 @@ as local calls or mapped to a host's tools.
 | `overview()` | App purpose, current place and selection if any, relevant task IDs, and how to discover other entries, including tasks outside the current view. |
 | `describe(id)` | Static details, supported modes, related IDs, and current availability with reasons where known. |
 | `read(id, input)` | A fresh, permitted projection of live state or an explicitly requested query result. |
+| `render(viewId, input)` (optional) | Read-only view using the app’s renderer, scoped styles, and a text alternative. |
 | `run(id, input, mode)` | A direct result or the first step of a guided flow, including any required user action. |
 | `status(requestId)` | Progress, the next guided step based on actual observations, or the verified outcome. |
 | `close()` | Session released. |
+
+Views with `renderable: true` publish their input and result contract through
+`describe`. The app selects permitted records and renders a detached snapshot
+using its own templates. The host can show sanitized HTML and scoped CSS in
+isolation or use the text equivalent. Rendering leaves the live UI unchanged.
 
 For example, `describe("models.todo")` explains the fields, relationships,
 and supported tasks without reading a single todo. Live records require a
