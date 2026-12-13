@@ -53,7 +53,7 @@
         "guides.filter",
         "guides.createTodo"
       ],
-      "sha256": "cf6413d50822d948ce1e5edc3ef129fab99539f27d4aa8d307672a7a9e6c8b24"
+      "sha256": "a486d0827bc9021d70be84b32f067cec9d6fe6dc103131899f0531eed28e4c9a"
     },
     "src/main.js": {
       "reason": "Mounts, handlers, keyboard contexts, target identity",
@@ -64,7 +64,7 @@
         "views.todoRow",
         "technology.daybook"
       ],
-      "sha256": "526b1d085e00e30969400d4388091bedad2bec5329b9a4b4daf50df63266f72d"
+      "sha256": "2db91f4cac82a2950a0c76da9b10b5ba5f0f1515dbfb2ddb3c8c48616a2bb380"
     },
     "src/TodoForm.morph": {
       "reason": "Title and Save control",
@@ -99,7 +99,7 @@
         "todos.setCompleted",
         "views.todoList"
       ],
-      "sha256": "7edb13de6fef0f080d254f0f729efb0576181d641a37edfd041f4486dc8fb749"
+      "sha256": "ee245087b0b61d47bc5666a14e8ceee7b6c155606563d76cc6441583cc5021ef"
     },
     "agent/guides.js": {
       "reason": "Visible evidence and submission correlation",
@@ -152,6 +152,16 @@
         "views.todoList"
       ],
       "sha256": "9b9427012e1b3b9564bf79102cd6af78c65f132f76b648031092081cef177b4d"
+    },
+    "src/provision.js": {
+      "reason": "Time-limited agent approval, activation and revocation",
+      "ids": [
+        "places.list",
+        "todos.items",
+        "todos.create",
+        "todos.setCompleted"
+      ],
+      "sha256": "42eed09a0c9927aa2161249065ed46f0e46a930e9c13b88d93f37383d4168d1b"
     }
   }
 }

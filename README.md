@@ -154,13 +154,16 @@ Open the local URL printed by Vite. Choose **New todo** or press **N**.
 Type a title and save. Use **Escape** to cancel. Choose **Completed** to
 see finished tasks. The server stores local changes in
 `examples/todo/.data/list.json`. Set `TODO_DATA` to a different file for a
-fresh list. Use synthetic data and one browser tab. This local demo has one
-user and no account system or cross-tab synchronization.
+fresh list. Use synthetic data. This local demo has one user. Reload to
+see edits made in another tab.
 
 ### Connect a browser host
 
 Use the page console or a browser host that can execute JavaScript in the
-page. Call the provisioning function and approve the page's access prompt.
+page. Daybook asks once for 30 minutes of read and write access. Approval
+applies across reloads and tabs on the same origin in the same browser
+profile. Follow-up requests do not extend the deadline. If browser storage
+is unavailable, approval lasts only on the current page, up to 30 minutes.
 Keep the returned session in the page and pass JSON results to the agent.
 
 ```js
@@ -214,7 +217,9 @@ Follow the visible instructions. Check the same request after each action.
 The guide waits for the person or authorized host to operate **All**,
 **New todo**, **Title** and **Save**. It never clicks Save itself. To inspect
 the walkthrough before choosing a title, use `await agent.describe('guides.createTodo')`.
-Finish with `await agent.close()`. Reloading the page requires a new session.
+Use `await agent.close()` to end the current session. A new session can reuse
+the remaining approval time. Choose **Revoke agent access** in Daybook's
+footer to end approval immediately across tabs.
 
 The build emits the runtime, manifest and creation guide separately. In the
 initial local production measurement, provisioning and bundler support added

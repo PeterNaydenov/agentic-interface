@@ -1,3 +1,4 @@
+import { installProvisioner } from './provision.js'
 import { shortcuts, pluginKey } from '@peter.naydenov/shortcuts'
 import { taskView } from './task-view.js'
 import TodoForm from './TodoForm.morph'
@@ -100,27 +101,4 @@ try {
   alert.textContent = 'Could not load your list. Reload to try again.'
 }
 
-// The only agent entry point on the normal page.
-let session
-window.provideAgent = () => {
-  if (!list.items()) return Promise.reject(new Error('list_unavailable'))
-  if (!session) {
-    if (
-      !window.confirm(
-        'Allow an agent to read and change this personal list until you close the session or leave the page?'
-      )
-    ) {
-      return Promise.reject(new Error('access_denied'))
-    }
-    const release = () => {
-      session = undefined
-    }
-    session = import('../agent/runtime.js')
-      .then((module) => module.connect(list, filter, release))
-      .catch((error) => {
-        release()
-        throw error
-      })
-  }
-  return session
-}
+installProvisioner(list, filter, element('#revoke'))

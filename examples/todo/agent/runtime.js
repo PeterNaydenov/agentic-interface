@@ -21,11 +21,12 @@ async function resource(url) {
   return response.json()
 }
 
-export async function connect(list, filter, release) {
+export async function connect(list, filter, release, activeGrant, signal) {
   const manifest = await resource(new URL('./manifest.json', import.meta.url))
   if (manifest.build !== __DAYBOOK_BUILD__ || manifest.format !== 1 || manifest.app !== 'daybook') {
     throw new Error('incompatible_manifest')
   }
+  if (!activeGrant()) throw new Error('access_expired')
   const entries = new Map(manifest.entries.map((entry) => [entry.id, entry]))
   const requests = new Map()
   let closed = false
@@ -95,7 +96,7 @@ export async function connect(list, filter, release) {
     let steps
     if (mode === 'guided') {
       steps = (await resolve(entry.modes.guided.guide)).steps
-      if (closed) return error('closed')
+      if (closed || !activeGrant()) return error('closed')
       if (availability() !== 'ready') return error(availability())
     }
     const requestId = crypto.randomUUID()
@@ -183,7 +184,7 @@ export async function connect(list, filter, release) {
       } else if (!exact(input) && !validFilter(input)) return error('invalid')
 
       const { snapshot } = await import('./snapshot.js')
-      if (closed) return error('closed')
+      if (closed || !activeGrant()) return error('closed')
       const items = list.items()
       if (!selected)
         return snapshot(filtered(items, input.filter ?? 'All'), input.filter ?? 'All', false)
@@ -195,7 +196,9 @@ export async function connect(list, filter, release) {
     run,
     status: (id) => requests.get(id) ?? error('unknown_request'),
     close() {
+      if (closed) return { status: 'closed' }
       closed = true
+      signal.removeEventListener('abort', session.close)
       window.removeEventListener('pagehide', session.close)
       stopGuide?.()
       requests.clear()
@@ -204,6 +207,7 @@ export async function connect(list, filter, release) {
     }
   }
 
+  signal.addEventListener('abort', session.close, { once: true })
   window.addEventListener('pagehide', session.close, { once: true })
   // Never return mutable references to stored metadata, inputs or pending work.
   return Object.freeze(
@@ -211,10 +215,12 @@ export async function connect(list, filter, release) {
       Object.entries(session).map(([name, call]) => [
         name,
         async (...args) => {
-          if (closed) return error('closed')
+          if (closed || !activeGrant()) return error('closed')
           try {
             const response = await call(...structuredClone(args))
-            return closed && name !== 'close' ? error('closed') : structuredClone(response)
+            return (closed || !activeGrant()) && name !== 'close'
+              ? error('closed')
+              : structuredClone(response)
           } catch {
             return error('resource_unavailable')
           }

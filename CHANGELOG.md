@@ -5,6 +5,11 @@ version. See the [migration guide](MIGRATION.md) for compatibility.
 
 ## Unreleased
 
+### Changed
+
+- Daybook remembers approval for 30 minutes across tabs and reloads in the
+  same browser profile and origin. The footer lets the user revoke it early.
+
 ### Added
 
 - Optional `render(viewId, input)` for app-styled, read-only snapshots and
