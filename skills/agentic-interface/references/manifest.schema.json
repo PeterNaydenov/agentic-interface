@@ -1,0 +1,352 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Agentic Interface manifest v1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "app": {
+      "$ref": "#/definitions/id"
+    },
+    "build": {
+      "$ref": "#/definitions/text"
+    },
+    "summary": {
+      "$ref": "#/definitions/text"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/definitions/entry"
+          },
+          {
+            "$ref": "#/definitions/stub"
+          }
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "format",
+    "app",
+    "build",
+    "summary",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z][a-zA-Z0-9._-]*$"
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "texts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/text"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "contract": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "stub": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "kind": {
+          "enum": [
+            "operation",
+            "query",
+            "state",
+            "place",
+            "model",
+            "view",
+            "technology",
+            "guide"
+          ]
+        },
+        "summary": {
+          "$ref": "#/definitions/text"
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+[.]json$"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "summary",
+        "file"
+      ],
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "kind": {
+          "enum": [
+            "operation",
+            "query",
+            "state",
+            "place",
+            "model",
+            "view",
+            "technology",
+            "guide"
+          ]
+        },
+        "summary": {
+          "$ref": "#/definitions/text"
+        },
+        "details": {
+          "$ref": "#/definitions/text"
+        },
+        "related": {
+          "$ref": "#/definitions/ids"
+        },
+        "schema": {
+          "$ref": "#/definitions/contract"
+        },
+        "identity": {
+          "$ref": "#/definitions/ids"
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "$ref": "#/definitions/id"
+              },
+              "target": {
+                "$ref": "#/definitions/id"
+              },
+              "targetField": {
+                "$ref": "#/definitions/id"
+              },
+              "cardinality": {
+                "$ref": "#/definitions/text"
+              }
+            },
+            "required": [
+              "field",
+              "target",
+              "targetField",
+              "cardinality"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "queries": {
+          "$ref": "#/definitions/ids"
+        },
+        "operations": {
+          "$ref": "#/definitions/ids"
+        },
+        "views": {
+          "$ref": "#/definitions/ids"
+        },
+        "input": {
+          "$ref": "#/definitions/contract"
+        },
+        "result": {
+          "$ref": "#/definitions/contract"
+        },
+        "remote": {
+          "type": "boolean"
+        },
+        "binding": {
+          "$ref": "#/definitions/id"
+        },
+        "requires": {
+          "$ref": "#/definitions/texts"
+        },
+        "effects": {
+          "$ref": "#/definitions/texts"
+        },
+        "modes": {
+          "type": "object",
+          "properties": {
+            "direct": {
+              "type": "object",
+              "properties": {
+                "binding": {
+                  "$ref": "#/definitions/id"
+                }
+              },
+              "required": [
+                "binding"
+              ],
+              "additionalProperties": false
+            },
+            "guided": {
+              "type": "object",
+              "properties": {
+                "guide": {
+                  "$ref": "#/definitions/id"
+                },
+                "check": {
+                  "$ref": "#/definitions/id"
+                }
+              },
+              "required": [
+                "guide",
+                "check"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "minProperties": 1
+        },
+        "completion": {
+          "type": "object",
+          "properties": {
+            "check": {
+              "$ref": "#/definitions/id"
+            },
+            "summary": {
+              "$ref": "#/definitions/text"
+            }
+          },
+          "required": [
+            "check",
+            "summary"
+          ],
+          "additionalProperties": false
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "instruction": {
+                "$ref": "#/definitions/text"
+              },
+              "observe": {
+                "$ref": "#/definitions/text"
+              }
+            },
+            "required": [
+              "instruction",
+              "observe"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "summary"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "operation"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "input",
+              "result",
+              "modes",
+              "completion",
+              "effects",
+              "requires"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "model"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "schema"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "query",
+                  "state"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "input",
+              "result",
+              "binding",
+              "remote"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "guide"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "steps"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

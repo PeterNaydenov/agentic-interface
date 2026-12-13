@@ -1,0 +1,26 @@
+{
+  "name": "agentic-interface",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "vite --config examples/todo/vite.config.js",
+    "build": "npm run check && vite build --config examples/todo/vite.config.js",
+    "preview": "vite preview --config examples/todo/vite.config.js",
+    "check": "node skills/agentic-interface/scripts/check.mjs examples/todo/agent/manifest.json examples/todo/evidence.json",
+    "test": "npm run build && node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@peter.naydenov/data-pool": "2.4.1",
+    "@peter.naydenov/morph": "4.0.0",
+    "@peter.naydenov/shortcuts": "4.2.0"
+  },
+  "devDependencies": {
+    "@peter.naydenov/vite-plugin-morph": "0.7.1",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "playwright": "1.66.0",
+    "vite": "8.4.2"
+  }
+}
