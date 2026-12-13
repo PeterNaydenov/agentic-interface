@@ -1,6 +1,11 @@
 export function exact(input, ...keys) {
-  return !!input && typeof input === 'object' && !Array.isArray(input) &&
-    Object.keys(input).length === keys.length && keys.every(key => Object.hasOwn(input, key))
+  return (
+    !!input &&
+    typeof input === 'object' &&
+    !Array.isArray(input) &&
+    Object.keys(input).length === keys.length &&
+    keys.every((key) => Object.hasOwn(input, key))
+  )
 }
 
 export function validTitle(input) {
@@ -8,8 +13,11 @@ export function validTitle(input) {
 }
 
 export function validChange(input) {
-  return exact(input, 'id', 'completed') && typeof input.id === 'string' &&
+  return (
+    exact(input, 'id', 'completed') &&
+    typeof input.id === 'string' &&
     typeof input.completed === 'boolean'
+  )
 }
 
 export function calendarDay(now, delta = 0) {
@@ -20,5 +28,5 @@ export function calendarDay(now, delta = 0) {
 
 export function filtered(items, filter) {
   if (filter === 'All') return items
-  return items.filter(item => item.completed === (filter === 'Completed'))
+  return items.filter((item) => item.completed === (filter === 'Completed'))
 }

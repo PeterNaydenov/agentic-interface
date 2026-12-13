@@ -8,7 +8,8 @@ export async function launch(t) {
   const temp = mkdtempSync(join(tmpdir(), 'daybook-'))
   process.env.TODO_DATA = join(temp, 'list.json')
   const server = await preview({
-    configFile: 'examples/todo/vite.config.js', preview: { port: 0 }
+    configFile: 'examples/todo/vite.config.js',
+    preview: { port: 0 }
   })
   t.after(() => server.close())
   t.after(() => rmSync(temp, { recursive: true, force: true }))
@@ -17,7 +18,7 @@ export async function launch(t) {
   const page = await browser.newPage()
   page.setDefaultTimeout(4000)
   const errors = []
-  page.on('pageerror', error => errors.push(error.message))
+  page.on('pageerror', (error) => errors.push(error.message))
   const url = server.resolvedUrls.local[0]
   return { page, errors, url, browser }
 }

@@ -14,7 +14,10 @@ function seed(now) {
     ['Pick up coffee beans', monday - 1, true],
     ['Organize desk', 0, true]
   ].map(([title, day, completed = false]) => ({
-    id: randomUUID(), listId: 'personal', title, completed,
+    id: randomUUID(),
+    listId: 'personal',
+    title,
+    completed,
     dueDate: day === null ? null : calendarDay(now, day)
   }))
 }
@@ -38,8 +41,10 @@ export function todoApi(file) {
       const load = () => JSON.parse(readFileSync(file, 'utf8'))
       if (req.method === 'GET') return reply(200, load())
       if (!['POST', 'PATCH'].includes(req.method)) return reply(405, { code: 'method' })
-      if (req.headers.origin !== 'http://' + req.headers.host ||
-          req.headers['content-type'] !== 'application/json') {
+      if (
+        req.headers.origin !== 'http://' + req.headers.host ||
+        req.headers['content-type'] !== 'application/json'
+      ) {
         return reply(403, { code: 'denied' })
       }
       let raw = ''
@@ -49,16 +54,26 @@ export function todoApi(file) {
         if (raw.length > 65536) return reply(413, { code: 'too_large' })
       }
       let input
-      try { input = JSON.parse(raw) } catch { return reply(400, { code: 'invalid' }) }
+      try {
+        input = JSON.parse(raw)
+      } catch {
+        return reply(400, { code: 'invalid' })
+      }
       const create = req.method === 'POST'
       if (!(create ? validTitle(input) : validChange(input))) return reply(400, { code: 'invalid' })
       const items = load()
       let item
       if (create) {
-        item = { id: randomUUID(), listId: 'personal', title: input.title.trim(), completed: false, dueDate: null }
+        item = {
+          id: randomUUID(),
+          listId: 'personal',
+          title: input.title.trim(),
+          completed: false,
+          dueDate: null
+        }
         items.unshift(item)
       } else {
-        item = items.find(row => row.id === input.id)
+        item = items.find((row) => row.id === input.id)
         if (!item) return reply(404, { code: 'missing' })
         item.completed = input.completed
       }

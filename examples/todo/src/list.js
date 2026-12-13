@@ -31,9 +31,11 @@ export function createList(render) {
     busy = true
     try {
       const row = await request(method, input)
-      const current = items().filter(item => item.id !== row.id)
-      pool.set(key, method === 'POST' ? [row, ...current] :
-        items().map(item => item.id === row.id ? row : item))
+      const current = items()
+      pool.set(
+        key,
+        method === 'POST' ? [row, ...current] : current.map((item) => (item.id === row.id ? row : item))
+      )
       render()
       return row
     } catch (error) {
@@ -47,12 +49,12 @@ export function createList(render) {
 
   return {
     items,
-    availability: () => uncertain ? 'reconcile' : busy ? 'busy' : 'ready',
+    availability: () => (uncertain ? 'reconcile' : busy ? 'busy' : 'ready'),
     async load() {
       pool.set(key, await request('GET'))
       render()
     },
-    createTodo: input => save('POST', input),
-    setCompleted: input => save('PATCH', input)
+    createTodo: (input) => save('POST', input),
+    setCompleted: (input) => save('PATCH', input)
   }
 }

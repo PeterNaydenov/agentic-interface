@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import morphPlugin from '@peter.naydenov/vite-plugin-morph'
+import pkg from '../../package.json' with { type: 'json' }
 import { todoApi } from './server.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
@@ -10,7 +11,14 @@ function connect(server) {
 
 export default defineConfig({
   root,
-  server: { host: '127.0.0.1', cors: false },
+  define: { __DAYBOOK_BUILD__: JSON.stringify('daybook-' + pkg.version) },
+  optimizeDeps: { include: ['@peter.naydenov/morph'] },
+  build: { assetsInlineLimit: 0 },
+  server: {
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/evidence.json', '**/.data/**'] },
+    host: '127.0.0.1',
+    cors: false
+  },
   preview: { host: '127.0.0.1', cors: false },
   plugins: [
     morphPlugin({ production: { removeHandshake: true }, logLevel: 'silent' }),

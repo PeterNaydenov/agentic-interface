@@ -1,0 +1,26 @@
+{
+  "build": "daybook-0.1.0",
+  "entry": {
+    "id": "guides.createTodo",
+    "kind": "guide",
+    "summary": "Walk through adding a todo in All.",
+    "steps": [
+      {
+        "instruction": "Choose All.",
+        "observe": "The All filter is active."
+      },
+      {
+        "instruction": "Choose New todo.",
+        "observe": "The Title field is available."
+      },
+      {
+        "instruction": "Type the requested title.",
+        "observe": "Title matches the intended text."
+      },
+      {
+        "instruction": "Choose Save once.",
+        "observe": "Wait for the saved row. If hidden, check All before retrying."
+      }
+    ]
+  }
+}

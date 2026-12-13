@@ -5,7 +5,7 @@ import TodoForm from './TodoForm.morph'
 import { calendarDay, filtered } from './model.js'
 import { createList } from './list.js'
 
-const element = selector => document.querySelector(selector)
+const element = (selector) => document.querySelector(selector)
 const editor = element('#editor')
 const add = element('#new')
 const alert = element('[role=alert]')
@@ -15,7 +15,10 @@ const keys = shortcuts()
 const filter = () => nav.querySelector('[aria-pressed=true]').textContent
 const now = new Date()
 element('time').textContent = now.toLocaleDateString('en-US', {
-  weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC'
+  weekday: 'long',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC'
 })
 
 function due(date) {
@@ -27,15 +30,20 @@ function due(date) {
 
 function render() {
   const items = list.items()
-  const done = items.filter(item => item.completed).length
+  const done = items.filter((item) => item.completed).length
   element('#progress').textContent = done + ' of ' + items.length + ' completed'
   element('progress').max = items.length || 1
   element('progress').value = done
-  const rows = filtered(items, filter()).map(item => TodoRow('render', {
-    ...item, checked: item.completed ? 'checked' : '', date: due(item.dueDate)
-  }))
-  element('#list').innerHTML = rows.length ? TodoList('render', { rows }) :
-    '<p class="empty">No tasks in this view.</p>'
+  const rows = filtered(items, filter()).map((item) =>
+    TodoRow('render', {
+      ...item,
+      date: due(item.dueDate)
+    })
+  )
+  element('#list').innerHTML = rows.length
+    ? TodoList('render', {})
+    : '<p class="empty">No tasks in this view.</p>'
+  if (rows.length) element('#list ul').innerHTML = rows.join('')
 }
 
 function openEditor() {
@@ -45,7 +53,7 @@ function openEditor() {
   keys.changeContext('editor')
   element('#title').focus()
   element('#cancel').onclick = () => closeEditor()
-  element('form').onsubmit = async event => {
+  element('form').onsubmit = async (event) => {
     event.preventDefault()
     const form = event.target
     const input = { title: form.elements.title.value }
@@ -107,4 +115,29 @@ try {
   keys.changeContext('list')
 } catch {
   alert.textContent = 'Could not load your list. Reload to try again.'
+}
+
+// The only agent entry point on the normal page.
+let session
+window.provideAgent = () => {
+  if (!list.items()) return Promise.reject(new Error('list_unavailable'))
+  if (!session) {
+    if (
+      !window.confirm(
+        'Allow an agent to read and change this personal list until you close the session or leave the page?'
+      )
+    ) {
+      return Promise.reject(new Error('access_denied'))
+    }
+    const release = () => {
+      session = undefined
+    }
+    session = import('../agent/runtime.js')
+      .then((module) => module.connect(list, filter, release))
+      .catch((error) => {
+        release()
+        throw error
+      })
+  }
+  return session
 }
