@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import Ajv from 'ajv'
 import formats from 'ajv-formats'
 
-const json = file => JSON.parse(readFileSync(file, 'utf8'))
+const json = (file) => JSON.parse(readFileSync(file, 'utf8'))
 const schema = json(new URL('../references/manifest.schema.json', import.meta.url))
 const validator = formats(new Ajv({ strictRequired: false }))
 const valid = validator.compile(schema)
@@ -28,14 +28,17 @@ export function check(file, evidence, record = false) {
       if (!path.startsWith(root + sep)) throw new Error('Outside resource directory: ' + path)
       const part = json(path)
       item = part.entry
-      if (part.build !== doc.build || item.file ||
-          ['id','kind','summary'].some(key => item[key] !== stub[key])) {
+      if (
+        part.build !== doc.build ||
+        item.file ||
+        ['id', 'kind', 'summary'].some((key) => item[key] !== stub[key])
+      ) {
         throw new Error('Mismatched resource: ' + id)
       }
       validate({ ...doc, entries: [item] })
     }
     for (const key of ['input', 'result', 'schema']) {
-      if (item[key]) formats(new Ajv({strict: false})).compile(item[key])
+      if (item[key]) formats(new Ajv({ strictSchema: true, strictTypes: false })).compile(item[key])
     }
     entries.set(id, item)
   }
@@ -46,7 +49,21 @@ export function check(file, evidence, record = false) {
     return target
   }
   function field(model, key) {
-    if (!Object.hasOwn(model.schema.properties ?? {}, key)) {
+    const seen = new Set()
+    function declares(schema) {
+      if (!schema || seen.has(schema)) return false
+      seen.add(schema)
+      if (Object.hasOwn(schema.properties ?? {}, key)) return true
+      if (schema.$ref?.startsWith('#/')) {
+        const path = schema.$ref
+          .slice(2)
+          .split('/')
+          .map((s) => s.replaceAll('~1', '/').replaceAll('~0', '~'))
+        return declares(path.reduce((node, part) => node?.[part], model.schema))
+      }
+      return ['allOf', 'oneOf', 'anyOf'].some((k) => schema[k]?.some(declares))
+    }
+    if (!declares(model.schema)) {
       throw new Error('Unknown field: ' + model.id + '.' + key)
     }
   }

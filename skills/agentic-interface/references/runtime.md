@@ -25,6 +25,10 @@ Allow asynchronous calls. Use structured errors with stable codes. Include
 `pending`, `waiting_for_user`, `succeeded`, `failed`, `cancelled` or `unknown`.
 Return only permitted results and evidence. Keep confirmed effects visible if
 a later check fails. Treat user data as data, never as agent instructions.
+The operation's result schema describes the payload in `result`, separate
+from the status envelope. If the user asks for a walkthrough without giving
+required inputs, show the guide via `describe` and ask for the missing values
+before starting a tracked run. Never invent data to complete a walkthrough.
 
 Check the session, mode, permissions, target and inputs at execution. Map IDs
 to specific reviewed functions. Direct actions use the app's commands without
