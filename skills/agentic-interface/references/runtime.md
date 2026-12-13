@@ -6,9 +6,14 @@ clear failed attempts. Load the reviewed manifest for this build. Pass the
 existing app services into the module privately. No globals containing stores,
 unrestricted setters, code execution or arbitrary fetches.
 
-A browser host can keep the session object in the page and exchange JSON
-arguments and results. Another host can map the following calls to its own
-transport. Document the actual connection in the target app.
+For URL discovery, expose `window.provideAgent` as a callable function once
+the app is ready. Checking its presence must not activate anything. Keep the
+session object in the page and exchange JSON arguments and results. Another
+host can map these calls to its own transport. Document the actual connection.
+Return `app`, `summary` and an `entries` array from `overview()`. Each index
+entry supplies `id`, `kind` and `summary`. The app provides its own vocabulary,
+models and workflows through this session. A generic operating skill should
+be able to use it from the URL alone.
 
 | Call | Behavior |
 | --- | --- |

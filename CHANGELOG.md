@@ -5,6 +5,13 @@ version. See the [migration guide](MIGRATION.md) for compatibility.
 
 ## Unreleased
 
+### Added
+
+- Separate `use-agentic-interface` skill for URL discovery, session verification
+  and task execution using the connected app's own catalog.
+- Tests that exercise the operating instructions and an optional local
+  comparison of direct and form-based saves.
+
 ## 0.1.0 · 2026-12-13
 
 ### Added

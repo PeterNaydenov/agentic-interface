@@ -6,11 +6,13 @@ without downloading the agent runtime or its knowledge files.
 
 **Version 0.1.0** · [MIT](LICENSE) · [Changes](CHANGELOG.md) · [Migration guide](MIGRATION.md)
 
-Start with [a blank project](#start-a-blank-project), [an existing app](#add-to-an-existing-project),
+Start with [a URL](#use-an-app-by-url), [a blank project](#start-a-blank-project), [an existing app](#add-to-an-existing-project),
 or [the working Todo example](#try-the-todo-example).
 
 ## What you get
 
+- A [portable operating skill](skills/use-agentic-interface/SKILL.md) for
+  an agent working with a running app. It discovers the app's own tasks by URL.
 - A [portable development skill](skills/agentic-interface/SKILL.md) that an AI
   coding agent can follow with any framework. It combines source analysis,
   library skills and observed behavior into knowledge specific to your app.
@@ -24,6 +26,44 @@ There is no required model provider, npm runtime or remote AI service.
 Your development agent writes the integration in your project. A different
 agent can use it later through a host with permission to call the running app.
 Copying the skill alone does not change application behavior.
+
+## Use an app by URL
+
+Install **use-agentic-interface** once in the agent host that operates apps.
+It only needs a browser connection that can evaluate JavaScript in the
+intended page. The agent can run on a different provider from the one
+that built the app. A localhost URL has to be reachable from that browser.
+
+For Codex, run these commands from this repository's root. They skip an
+existing installation. Other hosts can use the same skill folder in their
+own skill directory or load its Markdown instructions directly.
+
+```sh
+SKILLS="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$SKILLS"
+test -e "$SKILLS/use-agentic-interface" || cp -R skills/use-agentic-interface "$SKILLS/"
+```
+
+Give the agent a URL, then speak in the app's terms. For example, with
+[Daybook running](#try-the-todo-example) on the default port, try
+
+> http://localhost:5173/ — Is there an Agentic Interface?
+
+> How many open tasks are due this week?
+
+> Add “Buy coffee” directly. Then show me how to add “Pack lunch” myself.
+
+The first request checks for the hook without activating it. The next
+request may ask you to approve access. A connected agent learns the app's
+vocabulary through `overview()` and `describe(id)`. The installed skill
+contains no app catalog, operation names, credentials or per-site configuration.
+Only the app decides which tasks exist and are currently available.
+
+If a host doesn't select skills automatically, explicitly request
+`use-agentic-interface` or add this instruction to its browser workflow.
+
+> When I give you a web app URL, check for Agentic Interface before scanning
+> the UI. Tell me whether you found it, then use the app's own catalog.
 
 ## Start a blank project
 
@@ -175,6 +215,7 @@ npm test
 | `npm run build` | Check then build into `examples/todo/dist`. |
 | `npm run preview` | Serve the built app with the local backend. Static hosting alone lacks the API. |
 | `npm test` | Build and run contract and Chromium tests with temporary data. |
+| `node --test tests/benchmark.js` | After building, compare warm direct and form saves on temporary data. Excludes model time, discovery and the initial permission prompt. |
 
 See the [design specification](AGENTIC_INTERFACE_SPEC.md),
 [contributing guide](CONTRIBUTING.md) and [security notes](SECURITY.md).
