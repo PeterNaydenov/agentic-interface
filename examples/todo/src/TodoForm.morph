@@ -1,0 +1,9 @@
+<form>
+  <label for="title">Title</label>
+  <input id="title" type="text" name="title" required pattern=".*\S.*" autocomplete="off" placeholder="What needs doing?">
+  <button type="button" id="cancel">Cancel</button>
+  <button class="primary">Save</button>
+</form>
+<script type="application/json">
+{}
+</script>

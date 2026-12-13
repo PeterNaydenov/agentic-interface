@@ -1,0 +1,13 @@
+<li data-id="{{ id : escapeHtml }}">
+  <label>
+    <input type="checkbox" {{ checked }}>
+    <span class="title">{{ title : escapeHtml }}</span>
+  </label>
+  <span class="due">{{ date : escapeHtml }}</span>
+</li>
+<script>
+import { escapeHtml } from '@peter.naydenov/morph'
+</script>
+<script type="application/json">
+{ "id": "sample", "title": "Demo task", "checked": "", "date": "Today" }
+</script>
