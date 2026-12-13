@@ -1,5 +1,8 @@
 ---
 name: agentic-interface
+license: MIT
+metadata:
+  version: "0.1.0"
 description: Design, retrofit, or maintain an optional agent interface for an application. Use when exposing app tasks to AI agents, generating app-specific knowledge from code and library skills, or connecting direct commands and guided UI flows. Works with new or existing projects across frameworks.
 ---
 

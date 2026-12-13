@@ -1,0 +1,24 @@
+# Changelog
+
+Changes are grouped by repository release. The resource format has its own
+version. See the [migration guide](MIGRATION.md) for compatibility.
+
+## Unreleased
+
+## 0.1.0 · 2026-12-13
+
+### Added
+
+- Portable `agentic-interface` skill for new applications and retrofits.
+- Format 1 manifests, linked guides, public data models, source evidence
+  tracking and a Node checker.
+- Daybook reference app with a persistent local backend, optional browser
+  session, direct and guided operations, and a query without a screen.
+- Contract and production-browser tests, continuous integration and setup
+  instructions for both development paths.
+
+### Limitations
+
+Daybook is a single-user local example. A production integration must supply
+its own identity, authorization and host connection. The skill requires a
+development agent to inspect each project and produce its bindings.

@@ -1,0 +1,39 @@
+# Migration guide
+
+## Compatibility
+
+| Repository | Skill metadata | Resource format | Example build |
+| --- | --- | --- | --- |
+| 0.1.0 | 0.1.0 | 1 | daybook-0.1.0 |
+
+The repository and skill use semantic versions. Until 1.0, minor releases
+can include breaking changes. Patch releases preserve compatibility. The
+integer `format` changes when existing readers cannot interpret the resources.
+The app's `build` identifies one compatible set of code and knowledge files.
+A change to a task's meaning or required inputs merits a new ID or an explicit
+migration for existing clients.
+
+## Starting with 0.1.0
+
+This is the first implementation. No prior data migration is required.
+If you built an experiment from the design document, compare it with the
+[format 1 schema](skills/agentic-interface/references/manifest.schema.json).
+Put entries under `entries`, give models stable IDs and distinguish a saved
+record from the result of a command. Move source evidence outside served
+assets. Wire each binding to a reviewed app function and test real outcomes.
+
+## Updating a project that already uses the skill
+
+1. Record your current skill version, app build, public IDs and local edits.
+   Keep the existing code and resources available together for rollback.
+2. Read the [changelog](CHANGELOG.md) between your versions. Diff the new
+   `skills/agentic-interface` directory against your installed copy. Merge
+   deliberate local edits and update the references and checker together.
+3. Ask the development agent to review affected evidence and regenerate
+   only the entries and bindings that changed. Check model fields, permissions,
+   guides and error codes against actual behavior.
+4. Choose a new app build ID. Match it in the runtime, manifest and split
+   files. Validate and test before deploying them as one set. Retain the old
+   hashed assets while active sessions may still need them.
+5. On failure roll back the app and matching resources together. Keep user
+   records intact. Reverting code does not reverse completed operations.

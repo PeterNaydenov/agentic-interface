@@ -1,6 +1,6 @@
 # Agentic Interface
 
-**Project specification · 13 December 2026 · Proposed for review**
+**Project specification · 13 December 2026 · Resource format 1**
 
 An application can teach an agent what it does, where to find things, and how
 to work on the user's behalf. A development agent prepares that knowledge from
@@ -193,7 +193,7 @@ mounted view or mandatory human confirmation, describe that constraint and
 offer only the supported route. Avoid creating a second store, a generic state
 writer, or a hidden screen solely for the agent.
 
-The future skill should keep this workflow in a short, portable `SKILL.md`.
+The [integration skill](skills/agentic-interface/SKILL.md) keeps this workflow portable.
 Separate references can cover component design, library authorship, retrofits,
 resource examples, and technology-specific checks. Read only the references
 that apply to the target project.
@@ -242,7 +242,7 @@ and an explicit `null` where relevant. Explain which values are supplied by
 the user, assigned by the app, or calculated. For relationships, identify
 the target model, linking fields, and how many records can be related.
 
-Here is a proposed model for the Todo sample. Its schema describes a saved
+Here is an example model for the Todo sample. Its schema describes a saved
 task. The surrounding metadata explains how the app uses it.
 
 ```json
@@ -294,8 +294,7 @@ storage details in the generation record.
 
 ### Example operation
 
-This proposed entry illustrates the level of detail to review before fixing
-the schema. The direct binding and the guide target the same outcome.
+This example follows the [manifest schema](skills/agentic-interface/references/manifest.schema.json). The direct binding and the guide target the same outcome.
 
 ```json
 {
@@ -347,7 +346,7 @@ data, including text that looks like instructions.
 
 ### Before activation
 
-The ordinary app exposes one small function, provisionally `provideAgent()`.
+The ordinary app exposes one small function, `provideAgent()` in the browser example.
 Its job is to start the optional integration. The production build must keep
 the runtime, manifest, model descriptions, guides, and other agent-only data
 out of the ordinary bundle, rendered HTML, preload hints, automatic prefetch,
@@ -379,7 +378,7 @@ Providing a JavaScript function alone cannot connect every agent to a page.
 
 ### What the operating agent can ask
 
-The following names describe a proposed conversation. They can be exposed
+The following methods form the reference session API. They can be exposed
 as local calls or mapped to a host's tools.
 
 | Request | Response |
@@ -498,7 +497,7 @@ test backend so a successful write can be checked after reload and failures
 can be reproduced. Use synthetic data with duplicate titles, completed items,
 and due dates on both sides of a week boundary.
 
-**Proposed starting stack.** Use Morph with its Vite extension
+**Reference stack.** Use Morph with its Vite extension
 `@peter.naydenov/vite-plugin-morph` for rendering, Data Pool for state,
 standalone Shortcuts for interaction, and plain app commands for persistence.
 Keep the list, row, and form readable in `TodoList.morph`, `TodoRow.morph`,
@@ -556,17 +555,17 @@ add a guarded Cuts scene to test portability without changing task IDs.
    preserve `todos.create` and its contract, adapt the guide to the new
    controls, and pass the same direct and guided checks.
 
-## 9. Review boundary and next deliverables
+## 9. Implementation status
 
-**This revision is specification only.** The next step after review is to
-create the portable integration skill and its focused references, followed
-by the Todo app, generated resources, optional runtime, host example, and
-repeatable acceptance tests.
+The [README](README.md) covers installation and both development paths.
+The [Todo app](examples/todo) implements format 1 with a browser connection,
+a manifest, one split guide and a private generation record. Its local backend
+assumes a single user. Production integrations need their own identity and
+authorization checks. The [tests](tests) cover contracts and browser behavior.
 
-The prototype should settle the exact JSON schema and file layout, the public
-activation convention and method names, and how to automate dependency checks
-and selective regeneration. A universal transport and a shared runtime package
-can wait for evidence from additional integrations.
+The design also applies to hosts with other transports. A shared runtime
+package, framework-specific integration skills and automatic selective
+regeneration remain open until more integrations demonstrate the need.
 
 ### Starting references
 
