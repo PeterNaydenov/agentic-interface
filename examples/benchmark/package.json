@@ -1,0 +1,19 @@
+{
+  "name": "daybook-benchmark",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compare Daybook implementations on different UI stacks",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "bench": "node run.mjs",
+    "bench:quick": "node run.mjs --quick"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "license": "MIT",
+  "author": "Peter Naydenov"
+}

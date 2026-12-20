@@ -85,7 +85,8 @@ export default defineConfig({
   preview: { host: '127.0.0.1', cors: false },
   plugins: [
     discovery,
-    morphPlugin({ production: { removeHandshake: true }, logLevel: 'silent' }),
+    // Template indentation would otherwise become text nodes in every row.
+    morphPlugin({ production: { removeHandshake: true }, template: { collapseWhitespace: true }, logLevel: 'silent' }),
     { name: 'local-todos', configureServer: develop, configurePreviewServer: preview }
   ]
 })

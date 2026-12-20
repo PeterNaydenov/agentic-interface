@@ -1,0 +1,1290 @@
+{
+  "date": "2026-12-20T10:35:58.490Z",
+  "node": "v26.15.1",
+  "platform": "darwin arm64",
+  "apps": {
+    "morph": {
+      "7": {
+        "load": {
+          "desktop": {
+            "fcp": {
+              "median": 46,
+              "p90": 56,
+              "runs": 10
+            },
+            "lcp": {
+              "median": 52,
+              "p90": 56,
+              "runs": 10
+            },
+            "domContentLoaded": {
+              "median": 48.9,
+              "p90": 50.5,
+              "runs": 10
+            },
+            "ready": {
+              "median": 52.2,
+              "p90": 53.9,
+              "runs": 10
+            },
+            "bytes": {
+              "median": 29402,
+              "p90": 29402,
+              "runs": 10
+            }
+          },
+          "mobile": {
+            "fcp": {
+              "median": 496,
+              "p90": 504,
+              "runs": 5
+            },
+            "lcp": {
+              "median": 556,
+              "p90": 564,
+              "runs": 5
+            },
+            "domContentLoaded": {
+              "median": 521.7,
+              "p90": 530.1,
+              "runs": 5
+            },
+            "ready": {
+              "median": 694,
+              "p90": 701.9,
+              "runs": 5
+            },
+            "bytes": {
+              "median": 29402,
+              "p90": 29402,
+              "runs": 5
+            }
+          }
+        },
+        "memory": {
+          "heapMB": 1.39,
+          "domNodes": 310,
+          "listeners": 29
+        },
+        "interaction": {
+          "desktop": {
+            "filterCompleted": {
+              "dom": {
+                "median": 0.3,
+                "p90": 0.5,
+                "runs": 10
+              },
+              "frame": {
+                "median": 15.15,
+                "p90": 16.2,
+                "runs": 10
+              }
+            },
+            "filterOpen": {
+              "dom": {
+                "median": 0.6,
+                "p90": 1,
+                "runs": 10
+              },
+              "frame": {
+                "median": 15.4,
+                "p90": 16.5,
+                "runs": 10
+              }
+            },
+            "filterAll": {
+              "dom": {
+                "median": 0.55,
+                "p90": 0.8,
+                "runs": 10
+              },
+              "frame": {
+                "median": 15.35,
+                "p90": 16.2,
+                "runs": 10
+              }
+            },
+            "toggle": {
+              "dom": {
+                "median": 7.85,
+                "p90": 8.9,
+                "runs": 20
+              },
+              "frame": {
+                "median": 15.85,
+                "p90": 17.2,
+                "runs": 20
+              }
+            },
+            "openForm": {
+              "dom": {
+                "median": 0.5,
+                "p90": 2.8,
+                "runs": 5
+              },
+              "frame": {
+                "median": 15.1,
+                "p90": 15.5,
+                "runs": 5
+              }
+            },
+            "create": {
+              "dom": {
+                "median": 8.3,
+                "p90": 9.1,
+                "runs": 5
+              },
+              "frame": {
+                "median": 15.8,
+                "p90": 16,
+                "runs": 5
+              }
+            }
+          }
+        },
+        "agent": {
+          "available": true,
+          "overview": 0.4,
+          "describe": 0,
+          "read": {
+            "median": 0.1,
+            "p90": 0.1,
+            "runs": 10
+          },
+          "filter": {
+            "median": 0.5,
+            "p90": 0.6,
+            "runs": 10
+          },
+          "create": {
+            "median": 6.3,
+            "p90": 6.5,
+            "runs": 10
+          },
+          "batch": {
+            "median": 6.2,
+            "p90": 6.6,
+            "runs": 10
+          },
+          "render": {
+            "median": 0.4,
+            "p90": 0.5,
+            "runs": 10
+          }
+        }
+      },
+      "1000": {
+        "load": {
+          "desktop": {
+            "fcp": {
+              "median": 46,
+              "p90": 80,
+              "runs": 10
+            },
+            "lcp": {
+              "median": 56,
+              "p90": 80,
+              "runs": 10
+            },
+            "domContentLoaded": {
+              "median": 48.55,
+              "p90": 49.3,
+              "runs": 10
+            },
+            "ready": {
+              "median": 72.1,
+              "p90": 73.3,
+              "runs": 10
+            },
+            "bytes": {
+              "median": 152104,
+              "p90": 152104,
+              "runs": 10
+            }
+          },
+          "mobile": {
+            "fcp": {
+              "median": 500,
+              "p90": 504,
+              "runs": 5
+            },
+            "lcp": {
+              "median": 548,
+              "p90": 564,
+              "runs": 5
+            },
+            "domContentLoaded": {
+              "median": 523.3,
+              "p90": 535.8,
+              "runs": 5
+            },
+            "ready": {
+              "median": 1391,
+              "p90": 1409.2,
+              "runs": 5
+            },
+            "bytes": {
+              "median": 152104,
+              "p90": 152104,
+              "runs": 5
+            }
+          }
+        },
+        "memory": {
+          "heapMB": 1.66,
+          "domNodes": 14045,
+          "listeners": 29
+        },
+        "interaction": {
+          "desktop": {
+            "filterCompleted": {
+              "dom": {
+                "median": 2.4,
+                "p90": 2.7,
+                "runs": 10
+              },
+              "frame": {
+                "median": 15.45,
+                "p90": 15.6,
+                "runs": 10
+              }
+            },
+            "filterOpen": {
+              "dom": {
+                "median": 11.3,
+                "p90": 11.6,
+                "runs": 10
+              },
+              "frame": {
+                "median": 16.55,
+                "p90": 16.9,
+                "runs": 10
+              }
+            },
+            "filterAll": {
+              "dom": {
+                "median": 8.4,
+                "p90": 8.6,
+                "runs": 10
+              },
+              "frame": {
+                "median": 16.8,
+                "p90": 17.2,
+                "runs": 10
+              }
+            },
+            "toggle": {
+              "dom": {
+                "median": 8.65,
+                "p90": 9.2,
+                "runs": 20
+              },
+              "frame": {
+                "median": 16.2,
+                "p90": 17,
+                "runs": 20
+              }
+            },
+            "openForm": {
+              "dom": {
+                "median": 0.3,
+                "p90": 2,
+                "runs": 5
+              },
+              "frame": {
+                "median": 16.2,
+                "p90": 20.3,
+                "runs": 5
+              }
+            },
+            "create": {
+              "dom": {
+                "median": 11.8,
+                "p90": 12.9,
+                "runs": 5
+              },
+              "frame": {
+                "median": 15.4,
+                "p90": 19.6,
+                "runs": 5
+              }
+            }
+          },
+          "cpu4x": {
+            "filterCompleted": {
+              "dom": {
+                "median": 9.1,
+                "p90": 10.3,
+                "runs": 10
+              },
+              "frame": {
+                "median": 14.65,
+                "p90": 18.7,
+                "runs": 10
+              }
+            },
+            "filterOpen": {
+              "dom": {
+                "median": 40.4,
+                "p90": 43.5,
+                "runs": 10
+              },
+              "frame": {
+                "median": 45.55,
+                "p90": 49,
+                "runs": 10
+              }
+            },
+            "filterAll": {
+              "dom": {
+                "median": 31.75,
+                "p90": 36.8,
+                "runs": 10
+              },
+              "frame": {
+                "median": 40.3,
+                "p90": 45.4,
+                "runs": 10
+              }
+            },
+            "toggle": {
+              "dom": {
+                "median": 10.9,
+                "p90": 11.7,
+                "runs": 20
+              },
+              "frame": {
+                "median": 15.9,
+                "p90": 16.9,
+                "runs": 20
+              }
+            },
+            "openForm": {
+              "dom": {
+                "median": 1.1,
+                "p90": 4.6,
+                "runs": 5
+              },
+              "frame": {
+                "median": 15.8,
+                "p90": 24.1,
+                "runs": 5
+              }
+            },
+            "create": {
+              "dom": {
+                "median": 22.1,
+                "p90": 23.3,
+                "runs": 5
+              },
+              "frame": {
+                "median": 31,
+                "p90": 32,
+                "runs": 5
+              }
+            }
+          }
+        },
+        "agent": {
+          "available": true,
+          "overview": 0.3,
+          "describe": 0,
+          "read": {
+            "median": 0.4,
+            "p90": 0.5,
+            "runs": 10
+          },
+          "filter": {
+            "median": 7.25,
+            "p90": 11.3,
+            "runs": 10
+          },
+          "create": {
+            "median": 7.9,
+            "p90": 8.1,
+            "runs": 10
+          },
+          "batch": {
+            "median": 7.65,
+            "p90": 8,
+            "runs": 10
+          },
+          "render": {
+            "median": 4.6,
+            "p90": 7.6,
+            "runs": 10
+          }
+        }
+      },
+      "10000": {
+        "load": {
+          "desktop": {
+            "fcp": {
+              "median": 44,
+              "p90": 76,
+              "runs": 10
+            },
+            "lcp": {
+              "median": 52,
+              "p90": 76,
+              "runs": 10
+            },
+            "domContentLoaded": {
+              "median": 46.8,
+              "p90": 48.6,
+              "runs": 10
+            },
+            "ready": {
+              "median": 223.5,
+              "p90": 226.9,
+              "runs": 10
+            },
+            "bytes": {
+              "median": 1274105,
+              "p90": 1274105,
+              "runs": 10
+            }
+          }
+        },
+        "memory": {
+          "heapMB": 2.88,
+          "domNodes": 138545,
+          "listeners": 29
+        },
+        "interaction": {
+          "desktop": {
+            "filterCompleted": {
+              "dom": {
+                "median": 24.45,
+                "p90": 27,
+                "runs": 10
+              },
+              "frame": {
+                "median": 32.7,
+                "p90": 34.6,
+                "runs": 10
+              }
+            },
+            "filterOpen": {
+              "dom": {
+                "median": 101.8,
+                "p90": 115.9,
+                "runs": 10
+              },
+              "frame": {
+                "median": 111.7,
+                "p90": 128.7,
+                "runs": 10
+              }
+            },
+            "filterAll": {
+              "dom": {
+                "median": 84.4,
+                "p90": 88,
+                "runs": 10
+              },
+              "frame": {
+                "median": 105.9,
+                "p90": 109.9,
+                "runs": 10
+              }
+            },
+            "toggle": {
+              "dom": {
+                "median": 20.9,
+                "p90": 24.3,
+                "runs": 20
+              },
+              "frame": {
+                "median": 26.55,
+                "p90": 31.3,
+                "runs": 20
+              }
+            },
+            "openForm": {
+              "dom": {
+                "median": 0.4,
+                "p90": 1.1,
+                "runs": 5
+              },
+              "frame": {
+                "median": 21.8,
+                "p90": 23.3,
+                "runs": 5
+              }
+            },
+            "create": {
+              "dom": {
+                "median": 41.4,
+                "p90": 41.7,
+                "runs": 5
+              },
+              "frame": {
+                "median": 59.8,
+                "p90": 61.1,
+                "runs": 5
+              }
+            }
+          },
+          "cpu4x": {
+            "filterCompleted": {
+              "dom": {
+                "median": 101.1,
+                "p90": 130.5,
+                "runs": 10
+              },
+              "frame": {
+                "median": 134.7,
+                "p90": 167.5,
+                "runs": 10
+              }
+            },
+            "filterOpen": {
+              "dom": {
+                "median": 414.9,
+                "p90": 455,
+                "runs": 10
+              },
+              "frame": {
+                "median": 454.5,
+                "p90": 506.8,
+                "runs": 10
+              }
+            },
+            "filterAll": {
+              "dom": {
+                "median": 342.45,
+                "p90": 351.9,
+                "runs": 10
+              },
+              "frame": {
+                "median": 433.8,
+                "p90": 447.5,
+                "runs": 10
+              }
+            },
+            "toggle": {
+              "dom": {
+                "median": 76.75,
+                "p90": 95,
+                "runs": 20
+              },
+              "frame": {
+                "median": 107.1,
+                "p90": 122.8,
+                "runs": 20
+              }
+            },
+            "openForm": {
+              "dom": {
+                "median": 1.6,
+                "p90": 5.3,
+                "runs": 5
+              },
+              "frame": {
+                "median": 90.5,
+                "p90": 101.3,
+                "runs": 5
+              }
+            },
+            "create": {
+              "dom": {
+                "median": 181.2,
+                "p90": 203.2,
+                "runs": 5
+              },
+              "frame": {
+                "median": 263.8,
+                "p90": 294.8,
+                "runs": 5
+              }
+            }
+          }
+        }
+      },
+      "dir": "../daybook",
+      "size": {
+        "initialJs": {
+          "raw": 58939,
+          "gzip": 21865,
+          "brotli": 19526
+        },
+        "initialCss": {
+          "raw": 5179,
+          "gzip": 1839,
+          "brotli": 1546
+        },
+        "lazyJs": {
+          "raw": 34709,
+          "gzip": 14622,
+          "brotli": 12847
+        },
+        "lazyJson": {
+          "raw": 40986,
+          "gzip": 5936,
+          "brotli": 4870
+        },
+        "files": {
+          "initial": [
+            "assets/index-D_ntH2HP.js",
+            "assets/askForPromise-BtC5HBQ1.js",
+            "assets/model-BbH2pRds.js",
+            "assets/task-view-DrpZatsZ.js",
+            "assets/index-D2XhfQx6.css"
+          ],
+          "lazy": [
+            "assets/channel-DAjddgOe.js",
+            "assets/create-DNWZH7JY.json",
+            "assets/knowledge-B9mWgz1Z.js",
+            "assets/knowledge-DKwIt4cz.js",
+            "assets/manifest-CqiFrjw9.json",
+            "assets/row-BA3vy3ir.js",
+            "assets/row-Bq-1j6PJ.js",
+            "assets/runtime-CBITxSys.js",
+            "assets/snapshot-CsbbDDZr.js",
+            "assets/webmcp-Dpad7BLm.js"
+          ]
+        },
+        "html": {
+          "raw": 2655,
+          "gzip": 1056,
+          "brotli": 773
+        }
+      }
+    },
+    "react": {
+      "7": {
+        "load": {
+          "desktop": {
+            "fcp": {
+              "median": 70,
+              "p90": 72,
+              "runs": 10
+            },
+            "lcp": {
+              "median": 78,
+              "p90": 84,
+              "runs": 10
+            },
+            "domContentLoaded": {
+              "median": 24.35,
+              "p90": 24.8,
+              "runs": 10
+            },
+            "ready": {
+              "median": 66.5,
+              "p90": 66.8,
+              "runs": 10
+            },
+            "bytes": {
+              "median": 77626,
+              "p90": 77626,
+              "runs": 10
+            }
+          },
+          "mobile": {
+            "fcp": {
+              "median": 876,
+              "p90": 880,
+              "runs": 5
+            },
+            "lcp": {
+              "median": 928,
+              "p90": 932,
+              "runs": 5
+            },
+            "domContentLoaded": {
+              "median": 736,
+              "p90": 740.4,
+              "runs": 5
+            },
+            "ready": {
+              "median": 1043.9,
+              "p90": 1053.5,
+              "runs": 5
+            },
+            "bytes": {
+              "median": 77626,
+              "p90": 77626,
+              "runs": 5
+            }
+          }
+        },
+        "memory": {
+          "heapMB": 1.84,
+          "domNodes": 198,
+          "listeners": 177
+        },
+        "interaction": {
+          "desktop": {
+            "filterCompleted": {
+              "dom": {
+                "median": 0.5,
+                "p90": 0.8,
+                "runs": 10
+              },
+              "frame": {
+                "median": 15.65,
+                "p90": 16.7,
+                "runs": 10
+              }
+            },
+            "filterOpen": {
+              "dom": {
+                "median": 0.7,
+                "p90": 0.9,
+                "runs": 10
+              },
+              "frame": {
+                "median": 15.7,
+                "p90": 16.2,
+                "runs": 10
+              }
+            },
+            "filterAll": {
+              "dom": {
+                "median": 0.55,
+                "p90": 1.1,
+                "runs": 10
+              },
+              "frame": {
+                "median": 15.35,
+                "p90": 16.2,
+                "runs": 10
+              }
+            },
+            "toggle": {
+              "dom": {
+                "median": 8.45,
+                "p90": 10.9,
+                "runs": 20
+              },
+              "frame": {
+                "median": 15.45,
+                "p90": 16.6,
+                "runs": 20
+              }
+            },
+            "openForm": {
+              "dom": {
+                "median": 0.6,
+                "p90": 5.1,
+                "runs": 5
+              },
+              "frame": {
+                "median": 15.3,
+                "p90": 15.6,
+                "runs": 5
+              }
+            },
+            "create": {
+              "dom": {
+                "median": 8.2,
+                "p90": 9.1,
+                "runs": 5
+              },
+              "frame": {
+                "median": 15.1,
+                "p90": 15.7,
+                "runs": 5
+              }
+            }
+          }
+        },
+        "agent": {
+          "available": true,
+          "overview": 0.2,
+          "describe": 0.1,
+          "read": {
+            "median": 0.5,
+            "p90": 1.3,
+            "runs": 10
+          },
+          "filter": {
+            "median": 0.2,
+            "p90": 0.3,
+            "runs": 10
+          },
+          "create": {
+            "median": 6.5,
+            "p90": 7.4,
+            "runs": 10
+          },
+          "batch": {
+            "median": 6.4,
+            "p90": 6.7,
+            "runs": 10
+          },
+          "render": {
+            "median": 0.7,
+            "p90": 1,
+            "runs": 10
+          }
+        }
+      },
+      "1000": {
+        "load": {
+          "desktop": {
+            "fcp": {
+              "median": 80,
+              "p90": 92,
+              "runs": 10
+            },
+            "lcp": {
+              "median": 86,
+              "p90": 92,
+              "runs": 10
+            },
+            "domContentLoaded": {
+              "median": 24.05,
+              "p90": 24.4,
+              "runs": 10
+            },
+            "ready": {
+              "median": 81.6,
+              "p90": 83.2,
+              "runs": 10
+            },
+            "bytes": {
+              "median": 200328,
+              "p90": 200328,
+              "runs": 10
+            }
+          },
+          "mobile": {
+            "fcp": {
+              "median": 880,
+              "p90": 884,
+              "runs": 5
+            },
+            "lcp": {
+              "median": 928,
+              "p90": 940,
+              "runs": 5
+            },
+            "domContentLoaded": {
+              "median": 737.7,
+              "p90": 739,
+              "runs": 5
+            },
+            "ready": {
+              "median": 1717,
+              "p90": 1725,
+              "runs": 5
+            },
+            "bytes": {
+              "median": 200328,
+              "p90": 200328,
+              "runs": 5
+            }
+          }
+        },
+        "memory": {
+          "heapMB": 3.95,
+          "domNodes": 7975,
+          "listeners": 1170
+        },
+        "interaction": {
+          "desktop": {
+            "filterCompleted": {
+              "dom": {
+                "median": 3.6,
+                "p90": 3.8,
+                "runs": 10
+              },
+              "frame": {
+                "median": 14.85,
+                "p90": 15.4,
+                "runs": 10
+              }
+            },
+            "filterOpen": {
+              "dom": {
+                "median": 10.4,
+                "p90": 11.2,
+                "runs": 10
+              },
+              "frame": {
+                "median": 16.65,
+                "p90": 17.2,
+                "runs": 10
+              }
+            },
+            "filterAll": {
+              "dom": {
+                "median": 8.4,
+                "p90": 9,
+                "runs": 10
+              },
+              "frame": {
+                "median": 17,
+                "p90": 17.2,
+                "runs": 10
+              }
+            },
+            "toggle": {
+              "dom": {
+                "median": 11.55,
+                "p90": 12.4,
+                "runs": 20
+              },
+              "frame": {
+                "median": 16,
+                "p90": 16.7,
+                "runs": 20
+              }
+            },
+            "openForm": {
+              "dom": {
+                "median": 3.5,
+                "p90": 6.2,
+                "runs": 5
+              },
+              "frame": {
+                "median": 14.4,
+                "p90": 18.2,
+                "runs": 5
+              }
+            },
+            "create": {
+              "dom": {
+                "median": 14.3,
+                "p90": 15.3,
+                "runs": 5
+              },
+              "frame": {
+                "median": 16.9,
+                "p90": 18,
+                "runs": 5
+              }
+            }
+          },
+          "cpu4x": {
+            "filterCompleted": {
+              "dom": {
+                "median": 14.75,
+                "p90": 20.5,
+                "runs": 10
+              },
+              "frame": {
+                "median": 20.35,
+                "p90": 25.3,
+                "runs": 10
+              }
+            },
+            "filterOpen": {
+              "dom": {
+                "median": 38.8,
+                "p90": 41,
+                "runs": 10
+              },
+              "frame": {
+                "median": 44.1,
+                "p90": 46.1,
+                "runs": 10
+              }
+            },
+            "filterAll": {
+              "dom": {
+                "median": 32.55,
+                "p90": 34.5,
+                "runs": 10
+              },
+              "frame": {
+                "median": 40.65,
+                "p90": 44.7,
+                "runs": 10
+              }
+            },
+            "toggle": {
+              "dom": {
+                "median": 19.85,
+                "p90": 21.3,
+                "runs": 20
+              },
+              "frame": {
+                "median": 22.25,
+                "p90": 24.5,
+                "runs": 20
+              }
+            },
+            "openForm": {
+              "dom": {
+                "median": 13.9,
+                "p90": 17.9,
+                "runs": 5
+              },
+              "frame": {
+                "median": 24.1,
+                "p90": 30,
+                "runs": 5
+              }
+            },
+            "create": {
+              "dom": {
+                "median": 31,
+                "p90": 35.4,
+                "runs": 5
+              },
+              "frame": {
+                "median": 39.5,
+                "p90": 44.7,
+                "runs": 5
+              }
+            }
+          }
+        },
+        "agent": {
+          "available": true,
+          "overview": 0.2,
+          "describe": 0.1,
+          "read": {
+            "median": 1.85,
+            "p90": 2.7,
+            "runs": 10
+          },
+          "filter": {
+            "median": 4.05,
+            "p90": 5.7,
+            "runs": 10
+          },
+          "create": {
+            "median": 11.35,
+            "p90": 16,
+            "runs": 10
+          },
+          "batch": {
+            "median": 11.2,
+            "p90": 13,
+            "runs": 10
+          },
+          "render": {
+            "median": 4.9,
+            "p90": 5.8,
+            "runs": 10
+          }
+        }
+      },
+      "10000": {
+        "load": {
+          "desktop": {
+            "fcp": {
+              "median": 76,
+              "p90": 248,
+              "runs": 10
+            },
+            "lcp": {
+              "median": 86,
+              "p90": 248,
+              "runs": 10
+            },
+            "domContentLoaded": {
+              "median": 25.65,
+              "p90": 26.3,
+              "runs": 10
+            },
+            "ready": {
+              "median": 228.3,
+              "p90": 231.8,
+              "runs": 10
+            },
+            "bytes": {
+              "median": 1322329,
+              "p90": 1322329,
+              "runs": 10
+            }
+          }
+        },
+        "memory": {
+          "heapMB": 21.4,
+          "domNodes": 78475,
+          "listeners": 10170
+        },
+        "interaction": {
+          "desktop": {
+            "filterCompleted": {
+              "dom": {
+                "median": 40.85,
+                "p90": 58.6,
+                "runs": 10
+              },
+              "frame": {
+                "median": 49.75,
+                "p90": 70.2,
+                "runs": 10
+              }
+            },
+            "filterOpen": {
+              "dom": {
+                "median": 184,
+                "p90": 214.4,
+                "runs": 10
+              },
+              "frame": {
+                "median": 194.75,
+                "p90": 225.1,
+                "runs": 10
+              }
+            },
+            "filterAll": {
+              "dom": {
+                "median": 90.15,
+                "p90": 99.3,
+                "runs": 10
+              },
+              "frame": {
+                "median": 111.1,
+                "p90": 124,
+                "runs": 10
+              }
+            },
+            "toggle": {
+              "dom": {
+                "median": 55.9,
+                "p90": 57.5,
+                "runs": 20
+              },
+              "frame": {
+                "median": 63.95,
+                "p90": 65.9,
+                "runs": 20
+              }
+            },
+            "openForm": {
+              "dom": {
+                "median": 38.1,
+                "p90": 40.9,
+                "runs": 5
+              },
+              "frame": {
+                "median": 62.8,
+                "p90": 65.3,
+                "runs": 5
+              }
+            },
+            "create": {
+              "dom": {
+                "median": 80.8,
+                "p90": 86.4,
+                "runs": 5
+              },
+              "frame": {
+                "median": 105,
+                "p90": 112.2,
+                "runs": 5
+              }
+            }
+          },
+          "cpu4x": {
+            "filterCompleted": {
+              "dom": {
+                "median": 158.55,
+                "p90": 203.7,
+                "runs": 10
+              },
+              "frame": {
+                "median": 194.5,
+                "p90": 254.1,
+                "runs": 10
+              }
+            },
+            "filterOpen": {
+              "dom": {
+                "median": 750.85,
+                "p90": 802.9,
+                "runs": 10
+              },
+              "frame": {
+                "median": 799.2,
+                "p90": 842.9,
+                "runs": 10
+              }
+            },
+            "filterAll": {
+              "dom": {
+                "median": 377.55,
+                "p90": 395.1,
+                "runs": 10
+              },
+              "frame": {
+                "median": 493.1,
+                "p90": 518.9,
+                "runs": 10
+              }
+            },
+            "toggle": {
+              "dom": {
+                "median": 194.45,
+                "p90": 211.8,
+                "runs": 20
+              },
+              "frame": {
+                "median": 223.15,
+                "p90": 237.4,
+                "runs": 20
+              }
+            },
+            "openForm": {
+              "dom": {
+                "median": 145.9,
+                "p90": 158.5,
+                "runs": 5
+              },
+              "frame": {
+                "median": 231.2,
+                "p90": 257.3,
+                "runs": 5
+              }
+            },
+            "create": {
+              "dom": {
+                "median": 298.5,
+                "p90": 311.6,
+                "runs": 5
+              },
+              "frame": {
+                "median": 383.6,
+                "p90": 416.4,
+                "runs": 5
+              }
+            }
+          }
+        }
+      },
+      "dir": "../daybook-react",
+      "size": {
+        "initialJs": {
+          "raw": 229210,
+          "gzip": 71449,
+          "brotli": 61652
+        },
+        "initialCss": {
+          "raw": 5179,
+          "gzip": 1839,
+          "brotli": 1546
+        },
+        "lazyJs": {
+          "raw": 62454,
+          "gzip": 19047,
+          "brotli": 16946
+        },
+        "lazyJson": {},
+        "files": {
+          "initial": [
+            "assets/index-DLFamCCJ.js",
+            "assets/index-D2XhfQx6.css"
+          ],
+          "lazy": [
+            "assets/runtime-DmRBE9wn.js"
+          ]
+        },
+        "html": {
+          "raw": 431,
+          "gzip": 296,
+          "brotli": 181
+        }
+      }
+    }
+  },
+  "browser": "160.0.8195.19"
+}
