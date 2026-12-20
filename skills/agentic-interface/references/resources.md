@@ -13,6 +13,7 @@ can ship a single JSON file. For example, an app that exposes a count can use
     {
       "id": "inbox.count",
       "kind": "query",
+      "scope": "application",
       "summary": "Count unread messages in this account without opening them.",
       "binding": "countUnread",
       "input": { "type": "object", "additionalProperties": false },
@@ -23,9 +24,32 @@ can ship a single JSON file. For example, an app that exposes a count can use
 }
 ```
 
+Use `scope: "application"` for operations and queries on shared data and
+`scope: "instance"` for presentation or transient context. On an application
+operation, list optional fields requiring a view in `instanceInputs`. A named
+destination screen is one example. Describe each as instance-only in its own
+schema description. Project these fields and their schema branches out of the
+headless contract mechanically, without rewriting other text. Every operation,
+query, state, view, place and guide must declare a scope. The checker rejects
+callable entries without one.
+
+Bindings and `check` values are opaque runtime keys, not entry IDs. The
+runtime maps each key to a reviewed function and, on activation, refuses to
+start unless every published key has an implementation and every
+implementation is published.
+
+Give each place a `controls` list: a manifest-unique `id`, ARIA `role`,
+accessible `name` (optionally with `{field}` values from a request), `purpose`,
+optional `operations` and `item: true` for a control inside one record. Derive
+controls from the UI source and keep their names in the published locale.
+Give guide steps a `target: { "control": "…", "values": { … } }` and an
+`action` for demonstrations: `press`, `type` with `text`, or a final `show`
+that points at the saved record. Write guides
+only for multi-step tasks. Single steps use `point` on a declared control.
+
 An entry may instead be an index stub with `id`, `kind`, `summary` and `file`
 (e.g. `tasks/save.json`). The relative file holds `{"build":"inbox-1","entry":{…}}`
-with matching identity, kind and summary. Resolve only manifest-listed local
+with matching identity, kind, scope and summary. Resolve only manifest-listed local
 JSON paths. Reject stale details. Never evaluate bindings as code or paths.
 
 ## Writing entries
@@ -55,3 +79,35 @@ entry. Include versions, skill references, uncertainties and decisions in
 the record. Track the lockfile and relevant source files. Record hashes with
 the checker only after reviewing the diff. Never refresh hashes as a build
 step. Re-evaluate the affected entries and all dependents on a change.
+
+## Optional public index
+
+For a single public app per origin, an optional project convention is to
+emit `/.well-known/agentic-interface.json` during the build. A browser hook
+such as `provideAgent.discover()` or a WebMCP discovery tool can return the
+same projection. Avoid automatic fetches. Keep private catalogs behind
+existing authorization.
+
+Project a reviewed, allowlisted subset from the source manifest. Use
+`format`, `app`, `build`, a content `revision`, `summary` and `entries`.
+Include public model schemas, query inputs, scope and common direct task
+contracts. Keep guide bodies, renderers, binding paths, live records and
+credentials out. Copy the manifest's optional typed `access` routes. Each
+route has a `type` (`well-known`, `webmcp`, `page-hook` or `local-bridge`),
+what it `provides`, its `scopes` when it offers a session, whether it needs
+user `approval`, and optional `lifetime`, `network`, `name`, `tool` and
+same-origin `url`. List only routes the deployment actually serves. Mark
+routes that exist only on the local machine with `network: "loopback"`.
+Never put credentials or code in a route, and never point a route at another
+origin. The schema rejects absolute URLs and `//host` paths. The projected index is a separate
+resource from the source manifest checked above.
+
+Use a content hash for the revision, excluding the hash itself. Revalidate
+on a new visit. Include the optional `appVersion` release string in the
+manifest, projection and live overview. Match exact origin, app, format,
+app version when present, build and revision. Preserve older versions for
+rollbacks. Use ETags on stable URLs and immutable caching for fingerprinted
+public assets. Hosts can persist multiple catalog versions, expiring each
+after 30 days of inactivity and extending only the one used. Exclude private
+and no-store responses. Never reuse permission decisions. Make the live
+contract authoritative.

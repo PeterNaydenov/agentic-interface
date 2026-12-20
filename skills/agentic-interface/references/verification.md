@@ -18,21 +18,57 @@ Check the following before handing off.
 6. Review public assets for private fields. Check every declared binding,
    eligibility and completion check against app code. Static validation alone
    cannot establish behavior.
+7. Repeat a familiar task on an approved connection. Check that the host
+   skips redundant discovery and that a verified receipt ends the work.
+   For a batch, count backend writes and view updates. Test a stale target,
+   a slow response and user navigation during the save. Verify that a late
+   receipt never causes a second write. Use the [performance comparison
+   procedure](performance.md#prove-the-improvement) for timing claims.
+8. For a recoverable operation drop the reply after commit and reconnect.
+   Verify the exact IDs even with duplicate names, no duplicate write,
+   conflicting key reuse and an unknown outcome while still pending.
+9. Change the selection and then change a selected record from another
+   client. Both should stop a guarded update. Check that unrelated edits
+   survive, preview has no side effects and an expired undo cannot run.
+10. Verify optional browser tools with the API missing, registration
+    failing, access denied and access revoked. Retain the old callback
+    and confirm it can no longer read or mutate.
 
 ## Optional Node checker
 
-Use Node 24+ with `ajv@8` and `ajv-formats@3` resolvable from the checker.
-Running `npm ci` at the source repository root provides both. You can run
-that copy against absolute paths in another project without adding packages
-to the app. A copied skill also works inside a project with these dev tools.
+Use Node 24+ with `ajv@8` and `ajv-formats@3` installed in the project being
+checked, usually as dev dependencies. The skill itself has no dependencies.
+The checker looks for them beside the skill first, then in the current
+working directory, so run it from the project root.
 
 ```sh
-node scripts/check.mjs /path/to/manifest.json
-node scripts/check.mjs /path/to/manifest.json /path/to/evidence.json --record
-node scripts/check.mjs /path/to/manifest.json /path/to/evidence.json
+SKILL=.agents/skills/agentic-interface
+node "$SKILL/scripts/check.mjs" agent/manifest.json
+node "$SKILL/scripts/check.mjs" agent/manifest.json evidence.json --record
+node "$SKILL/scripts/check.mjs" agent/manifest.json evidence.json
 ```
 
-Run from the skill folder. The middle command updates the reviewed source
+Adjust the paths to your project. The middle command updates the reviewed source
 hashes in the evidence file. Check the resulting diff before committing it.
 Other environments can validate the same schemas, links and evidence using
 native tooling.
+
+## Multiple writers and zero screens
+
+Exercise a read-only application session, explicit writes and revocation
+without a browser. Reject combined writes with unavailable UI effects before
+commit. With two views, verify one save and convergence under independent
+filters, a late read, reconnect and a concurrent edit. Closing either view
+must leave the other grant and an independent application session intact.
+
+## URL preparation
+
+Check a static deployment, including dot directories. A public GET should
+work without a cookie or active browser. Verify no prompt, user records,
+pairing or private details. Check public and page discovery agree and the
+first authorized task reuses in-page preparation. Test concurrent callers,
+malformed JSON, an HTML fallback, a changed revision at the same version,
+different origins and revoked permissions. Close and reopen the page and
+restart the host. Verify cached responses, separate releases, rollback and
+per-version idle expiry. Check that restricted data is never persisted. Verify the smallest supported
+task also works without a dedicated session when the host permits it.

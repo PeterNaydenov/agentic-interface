@@ -1,0 +1,55 @@
+{
+  "build": "daybook-0.1.0",
+  "entry": {
+    "id": "guides.createTodo",
+    "kind": "guide",
+    "summary": "Walk through adding a todo in All.",
+    "steps": [
+      {
+        "instruction": "Click All so the new task will be visible.",
+        "observe": "The All filter is active.",
+        "target": {
+          "control": "list.filter",
+          "values": {
+            "filter": "All"
+          }
+        },
+        "action": "press"
+      },
+      {
+        "instruction": "Click New todo to start a task.",
+        "observe": "The Title field is available.",
+        "target": {
+          "control": "list.new"
+        },
+        "action": "press"
+      },
+      {
+        "instruction": "Type “{title}” in Title.",
+        "observe": "Title matches the intended text.",
+        "target": {
+          "control": "list.title"
+        },
+        "action": "type",
+        "text": "{title}"
+      },
+      {
+        "instruction": "Click Save to add the task.",
+        "observe": "Wait for the saved row. If hidden, check All before retrying.",
+        "target": {
+          "control": "list.save"
+        },
+        "action": "press"
+      },
+      {
+        "instruction": "Here is “{title}” in your list.",
+        "observe": "The saved row is highlighted.",
+        "target": {
+          "control": "list.complete"
+        },
+        "action": "show"
+      }
+    ],
+    "scope": "instance"
+  }
+}

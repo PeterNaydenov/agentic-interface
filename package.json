@@ -1,31 +1,20 @@
 {
-  "name": "agentic-interface",
+  "name": "@peter.naydenov/agentic-interface",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=24"
   },
+  "description": "Portable skills that let AI agents discover and operate applications on demand",
   "scripts": {
-    "dev": "vite --config examples/todo/vite.config.js",
-    "build": "npm run check && vite build --config examples/todo/vite.config.js",
-    "preview": "vite preview --config examples/todo/vite.config.js",
-    "check": "node skills/agentic-interface/scripts/check.mjs examples/todo/agent/manifest.json examples/todo/evidence.json",
-    "test": "npm run build && node --test tests/*.test.js"
-  },
-  "dependencies": {
-    "@peter.naydenov/data-pool": "2.4.1",
-    "@peter.naydenov/morph": "4.0.0",
-    "@peter.naydenov/shortcuts": "4.2.0"
-  },
-  "devDependencies": {
-    "@peter.naydenov/vite-plugin-morph": "0.7.1",
-    "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1",
-    "playwright": "1.66.0",
-    "vite": "8.4.2"
+    "setup": "npm --prefix examples/daybook ci",
+    "dev": "npm --prefix examples/daybook run dev --",
+    "build": "npm --prefix examples/daybook run build",
+    "preview": "npm --prefix examples/daybook run preview --",
+    "check": "npm --prefix examples/daybook run check --",
+    "test": "npm --prefix examples/daybook test"
   },
   "license": "MIT",
-  "author": "Peter Naydenov",
-  "description": "Portable development skill and reference app for on-demand agent access"
+  "author": "Peter Naydenov"
 }

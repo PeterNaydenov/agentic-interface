@@ -9,11 +9,22 @@
     "app": {
       "$ref": "#/definitions/id"
     },
+    "appVersion": {
+      "$ref": "#/definitions/text"
+    },
     "build": {
       "$ref": "#/definitions/text"
     },
     "summary": {
       "$ref": "#/definitions/text"
+    },
+    "access": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/route"
+      },
+      "minItems": 1,
+      "uniqueItems": true
     },
     "entries": {
       "type": "array",
@@ -93,6 +104,12 @@
         "file": {
           "type": "string",
           "pattern": "^([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+[.]json$"
+        },
+        "scope": {
+          "enum": [
+            "application",
+            "instance"
+          ]
         }
       },
       "required": [
@@ -101,7 +118,30 @@
         "summary",
         "file"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "operation",
+                  "query",
+                  "state",
+                  "view",
+                  "place",
+                  "guide"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scope"
+            ]
+          }
+        }
+      ]
     },
     "entry": {
       "type": "object",
@@ -254,16 +294,101 @@
               },
               "observe": {
                 "$ref": "#/definitions/text"
+              },
+              "target": {
+                "type": "object",
+                "properties": {
+                  "control": {
+                    "$ref": "#/definitions/id"
+                  },
+                  "values": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/definitions/text"
+                    },
+                    "minProperties": 1
+                  }
+                },
+                "required": [
+                  "control"
+                ],
+                "additionalProperties": false
+              },
+              "action": {
+                "enum": [
+                  "press",
+                  "type",
+                  "show"
+                ]
+              },
+              "text": {
+                "$ref": "#/definitions/text"
               }
             },
             "required": [
               "instruction",
               "observe"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "action": {
+                      "const": "type"
+                    }
+                  },
+                  "required": [
+                    "action"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "text",
+                    "target"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "action": {
+                      "enum": [
+                        "press",
+                        "show"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "action"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "target"
+                  ]
+                }
+              }
+            ]
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/control"
+          },
+          "minItems": 1
+        },
+        "scope": {
+          "enum": [
+            "application",
+            "instance"
+          ]
+        },
+        "instanceInputs": {
+          "$ref": "#/definitions/ids"
         }
       },
       "required": [
@@ -363,8 +488,190 @@
               "result"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "operation",
+                  "query",
+                  "state",
+                  "view",
+                  "place",
+                  "guide"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scope"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "controls"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "place"
+              }
+            }
+          }
         }
       ]
+    },
+    "route": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "well-known",
+            "webmcp",
+            "page-hook",
+            "local-bridge"
+          ]
+        },
+        "provides": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "knowledge",
+              "session"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "application",
+              "instance"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "approval": {
+          "enum": [
+            "none",
+            "user"
+          ]
+        },
+        "lifetime": {
+          "type": "string",
+          "pattern": "^P(?=\\d|T\\d)(\\d+D)?(T(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+        },
+        "network": {
+          "enum": [
+            "any",
+            "loopback"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z_$][A-Za-z0-9_$]{0,63}$"
+        },
+        "tool": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 512,
+          "pattern": "^/(?![/\\\\])[^\\s\\\\]*$"
+        }
+      },
+      "required": [
+        "type",
+        "provides",
+        "approval"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "provides": {
+                "type": "array",
+                "contains": {
+                  "const": "session"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scopes"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "page-hook"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "name"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "webmcp"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "tool"
+            ]
+          }
+        }
+      ]
+    },
+    "control": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "role": {
+          "type": "string",
+          "pattern": "^[a-z]+$"
+        },
+        "name": {
+          "$ref": "#/definitions/text"
+        },
+        "item": {
+          "type": "boolean"
+        },
+        "purpose": {
+          "$ref": "#/definitions/text"
+        },
+        "operations": {
+          "$ref": "#/definitions/ids"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "purpose"
+      ],
+      "additionalProperties": false
     }
   }
 }

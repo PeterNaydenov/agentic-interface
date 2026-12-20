@@ -1,0 +1,16 @@
+.daybook-snapshot {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--foreground, #233d35);
+}
+.daybook-snapshot .daybook-tasks ul {
+  margin: 0;
+  background: var(--card, white);
+  border-color: var(--border, #e0e5df);
+}
+.daybook-snapshot .daybook-tasks li + li { border-color: var(--border, #edf0eb) }
+.daybook-snapshot .daybook-tasks .due { color: var(--muted-foreground, #63726b) }
+.daybook-snapshot .daybook-tasks label,
+.daybook-snapshot .daybook-tasks input { cursor: default; pointer-events: none }
+@media (max-width: 470px) {
+  .daybook-snapshot .daybook-tasks li { gap: 8px; font-size: 15px }
+}

@@ -1,0 +1,25 @@
+.daybook-snapshot header {
+  padding: 18px 22px 20px;
+  color: #233d35;
+  border-radius: 17px;
+  background: #faf0d8 var(--daybook-hills) right center / auto 100% no-repeat;
+}
+.daybook-snapshot header div {
+  font: 650 11px/1.5 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.daybook-snapshot h2 {
+  margin: 4px 0 0;
+  font: 500 32px/1.15 Georgia, serif;
+  letter-spacing: -0.8px;
+}
+.daybook-snapshot header + .daybook-tasks ul { margin-top: 10px }
+@media (max-width: 470px) {
+  .daybook-snapshot header {
+    padding: 16px;
+    background-image: linear-gradient(90deg, #faf0d8 10%, #faf0d8e6 34%, transparent 76%), var(--daybook-hills);
+    background-size: 100% 100%, auto 100%;
+  }
+  .daybook-snapshot h2 { font-size: 26px }
+}

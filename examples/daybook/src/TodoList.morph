@@ -1,0 +1,10 @@
+<ul aria-label="Tasks">{{ items : [], rows : rows }}</ul>
+<script>
+import TodoRow from './TodoRow.morph'
+function rows({ data }) {
+  return TodoRow('render', data)
+}
+</script>
+<script type="application/json">
+{ "items": [{ "id": "sample", "title": "Demo task", "completed": false, "date": "Today" }] }
+</script>

@@ -26,6 +26,29 @@ a second store, bypasses of business rules, or mounting an invisible form.
 If saving requires a visible confirmation, expose just the guided path until
 the app supports another approved route.
 
+## Update only the affected view
+
+After a save, let the app notify its existing view with the changed record
+or ID. Use the framework's own update mechanism. Preserve unaffected nodes,
+drafts and focus. Recheck the current filter when the save finishes. Update
+totals even when the changed record is outside the visible selection.
+
+With Morph and its Vite extension, look for a named placeholder in the
+original template. For example, Daybook uses `{{ items : [], rows : rows }}`.
+The helper renders each item with the compiled row template. The final
+`rows` names the placeholder.
+
+```js
+TodoList('render', { items })
+TodoList('snippets:rows', { items: [item] })
+```
+
+The second call returns just the row markup. Reuse it for a browser insert
+or a detached chat fragment. Keep the same data preparation, dependencies
+and escaping as the full render. Publish a narrow view contract accepting a
+record ID. Keep the snippet name inside the binding. Test that the fragment
+matches the corresponding part of the full template, including hostile text.
+
 ## Unknown frameworks
 
 Locate the state owner, transformation from stored data to visible data,
@@ -34,3 +57,12 @@ observe a running example. A computed label can be useful knowledge without
 being editable. A template's demo input does not establish a model schema.
 Use the framework's own extension points. Add a specialized skill only for
 repeatable techniques that the general workflow and library docs miss.
+
+## Shared commits and local views
+
+Route all writers through the application's validation and persistence path.
+Publish an authorized revision after commit. Reconcile on subscription,
+gaps and reconnect. Ignore late reads and avoid applying your own changes
+twice. Preserve each view's filters, focus, selection and unsaved work where
+still valid. Invalidate stale selections when the selected records change.
+Ordinary synchronization must work with agent support disabled.

@@ -4,7 +4,7 @@
 
 | Repository | Skill metadata | Resource format | Example build |
 | --- | --- | --- | --- |
-| 0.1.0 | 0.1.0 | 1 | daybook-0.1.0 |
+| 0.1.0 (2026-12-20) | 0.1.0 | 1 | daybook-0.1.0 |
 
 The repository and skill use semantic versions. Until 1.0, minor releases
 can include breaking changes. Patch releases preserve compatibility. The
@@ -15,12 +15,13 @@ migration for existing clients.
 
 ## Starting with 0.1.0
 
-This is the first implementation. No prior data migration is required.
-If you built an experiment from the design document, compare it with the
+0.1.0 is the first release. There is no earlier version to migrate from.
+If you built an experiment from an earlier draft, compare it with the
 [format 1 schema](skills/agentic-interface/references/manifest.schema.json).
-Put entries under `entries`, give models stable IDs and distinguish a saved
-record from the result of a command. Move source evidence outside served
-assets. Wire each binding to a reviewed app function and test real outcomes.
+Put entries under `entries`, declare a `scope` on every callable entry, give
+models stable IDs and distinguish a saved record from the result of a
+command. Move source evidence outside served assets. Wire each binding to a
+reviewed app function and test real outcomes.
 
 ## Updating a project that already uses the skill
 

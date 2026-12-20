@@ -1,9 +1,22 @@
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, resolve, sep } from 'node:path'
 import { createHash } from 'node:crypto'
+import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
-import Ajv from 'ajv'
-import formats from 'ajv-formats'
+
+// The skill has no dependencies of its own. It uses the validator installed in
+// the project being checked: beside the copied skill, or in the working directory.
+async function load(name) {
+  try {
+    return (await import(name)).default
+  } catch (error) {
+    if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error
+    const local = createRequire(resolve(process.cwd(), 'package.json'))
+    return (await import(pathToFileURL(local.resolve(name)).href)).default
+  }
+}
+const Ajv = await load('ajv')
+const formats = await load('ajv-formats')
 
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'))
 const schema = json(new URL('../references/manifest.schema.json', import.meta.url))
@@ -31,11 +44,16 @@ export function check(file, evidence, record = false) {
       if (
         part.build !== doc.build ||
         item.file ||
-        ['id', 'kind', 'summary'].some((key) => item[key] !== stub[key])
+        ['id', 'kind', 'summary', 'scope'].some((key) => item[key] !== stub[key])
       ) {
         throw new Error('Mismatched resource: ' + id)
       }
       validate({ ...doc, entries: [item] })
+    }
+    if (item.instanceInputs) {
+      if (item.kind !== 'operation' || item.scope !== 'application' ||
+          item.instanceInputs.some((key) => !Object.hasOwn(item.input?.properties ?? {}, key) ||
+            item.input.required?.includes(key))) throw Error('Invalid instance inputs: ' + id)
     }
     for (const key of ['input', 'result', 'schema']) {
       if (item[key]) formats(new Ajv({ strictSchema: true, strictTypes: false })).compile(item[key])
@@ -65,6 +83,35 @@ export function check(file, evidence, record = false) {
     }
     if (!declares(model.schema)) {
       throw new Error('Unknown field: ' + model.id + '.' + key)
+    }
+  }
+  // Controls are addressed by their own IDs. Guide steps and pointers use them.
+  const controls = new Map()
+  for (const item of entries.values()) {
+    for (const control of item.controls ?? []) {
+      if (controls.has(control.id) || entries.has(control.id)) throw new Error('Duplicate control: ' + control.id)
+      controls.set(control.id, control)
+      for (const key of control.operations ?? []) lookup(key, 'operation')
+    }
+  }
+  const placeholders = (text) => [...(text ?? '').matchAll(/\{([A-Za-z][A-Za-z0-9_]*)\}/g)].map((m) => m[1])
+  for (const item of entries.values()) {
+    if (item.kind !== 'operation' || !item.modes?.guided) continue
+    const guide = entries.get(item.modes.guided.guide)
+    const fields = new Set(Object.keys(item.input?.properties ?? {}))
+    // A final `show` step can also use values from the saved result, such as its ID.
+    const results = new Set([...fields, ...Object.keys(item.result?.properties ?? {})])
+    for (const step of guide?.steps ?? []) {
+      const known = step.action === 'show' ? results : fields
+      for (const key of [...placeholders(step.instruction), ...placeholders(step.text)])
+        if (!known.has(key)) throw new Error('Unknown guide value: ' + guide.id + ' {' + key + '}')
+      if (!step.target) continue
+      const control = controls.get(step.target.control)
+      if (!control) throw new Error('Unknown control: ' + step.target.control)
+      for (const key of placeholders(control.name))
+        if (!Object.hasOwn(step.target.values ?? {}, key) && !known.has(key))
+          throw new Error('Unresolved control name: ' + control.id + ' {' + key + '} in ' + guide.id)
+      if (control.item && !known.has('id')) throw new Error('Item control needs an id input: ' + control.id)
     }
   }
   for (const item of entries.values()) {

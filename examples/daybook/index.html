@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daybook · My tasks</title>
+  <link rel="icon" href="/src/mark.svg">
+  <link rel="stylesheet" href="/src/app.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <div class="brand"><img src="/src/mark.svg" alt="" width="32" height="32">Daybook</div>
+        <time></time>
+      </div>
+      <div class="agent-link">
+        <button id="channel" hidden>Disconnect this tab</button>
+        <span id="agent-status" role="status"></span>
+      </div>
+    </header>
+    <dialog id="invite" aria-labelledby="invite-title" aria-describedby="invite-note">
+      <img src="/src/mark.svg" alt="" width="38" height="38">
+      <h2 id="invite-title">Connect this Daybook tab?</h2>
+      <p id="invite-note">Local programs running as your user will be able to read and change your tasks and switch views in this tab.</p>
+      <p id="duration">This tab will reconnect automatically after reloads or temporary outages. Access ends when you disconnect, revoke access, leave Daybook or close this tab.</p>
+      <div>
+        <button id="decline" autofocus>Cancel</button>
+        <button id="approve" class="primary">Allow connection</button>
+      </div>
+    </dialog>
+    <section class="banner" aria-label="Task progress">
+      <h1>My tasks</h1>
+      <div id="progress"></div>
+      <progress aria-label="Completed tasks" value="0" max="1"></progress>
+    </section>
+    <section aria-label="Personal list">
+      <div class="toolbar">
+        <nav aria-label="Filter tasks">
+          <button aria-pressed="true">All</button>
+          <button aria-pressed="false">Open</button>
+          <button aria-pressed="false">Completed</button>
+        </nav>
+        <button id="new" class="primary" disabled><span aria-hidden="true">＋</span>New todo</button>
+      </div>
+      <div id="editor"></div>
+      <div role="alert"></div>
+      <div id="list" class="daybook-tasks" aria-live="polite"></div>
+    </section>
+    <footer>
+      <span><kbd>N</kbd> New todo</span>
+      <button id="revoke" hidden>Revoke agent access</button>
+      <span>Personal list</span>
+    </footer>
+    <div id="connection"></div>
+  </main>
+</body>
+</html>

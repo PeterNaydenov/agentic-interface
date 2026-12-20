@@ -1,0 +1,515 @@
+{
+  "libraries": {
+    "@peter.naydenov/morph": "4.0.0",
+    "@peter.naydenov/vite-plugin-morph": "0.7.1",
+    "@peter.naydenov/data-pool": "2.4.1",
+    "@peter.naydenov/shortcuts": "4.2.0",
+    "ask-for-promise": "3.2.2"
+  },
+  "skills": "Installed package skills are hashed under sources, so a skill update flags the entries that used it. Verified ordinary Data Pool reads against installed 2.4.1 despite older skill metadata. Verified ask-for-promise 3.2.2 completion and timeout in the installed package.",
+  "limits": [
+    "Single local user and writer process. Shared list with instance-local presentation.",
+    "UTC dates only. Single creation accepts a title. Ordered creation accepts titles and a mutation ID. Set deadlines separately."
+  ],
+  "sources": {
+    "node_modules/@peter.naydenov/morph/skills/morph/SKILL.md": {
+      "reason": "Morph rendering semantics: named placeholders, snippets and escaping",
+      "ids": [
+        "views.todoRow",
+        "views.todoList",
+        "technology.daybook"
+      ],
+      "sha256": "a966f53413e68b22464832de1ee77abd7d1d60e5d348e97a5485043e4aacf2f6"
+    },
+    "node_modules/@peter.naydenov/vite-plugin-morph/skills/vite-plugin-morph/SKILL.md": {
+      "reason": ".morph file format, compilation and handshake removal",
+      "ids": [
+        "views.todoRow",
+        "views.todoList",
+        "technology.daybook"
+      ],
+      "sha256": "adba9589b1622ef16853ed0bb6224ca751b0ce30fc1625680b5f257b938103ea"
+    },
+    "node_modules/@peter.naydenov/data-pool/skills/data-pool/SKILL.md": {
+      "reason": "Data Pool reads and update observation",
+      "ids": [
+        "todos.items",
+        "technology.daybook"
+      ],
+      "sha256": "b05c8482941d122a7bfe1c3fa68cdfabd9ffce43fdc1ed75e0accde2a0bcd5e2"
+    },
+    "node_modules/@peter.naydenov/shortcuts/skills/shortcuts/SKILL.md": {
+      "reason": "Shortcuts contexts for list and editor keys",
+      "ids": [
+        "places.list",
+        "technology.daybook"
+      ],
+      "sha256": "e4c17e02ab80c42f07db8bc1382878029fde55227f8dc0744b7591931775f310"
+    },
+    "package-lock.json": {
+      "reason": "Pinned dependency versions and packaged skills",
+      "ids": [
+        "technology.daybook"
+      ],
+      "sha256": "28a3dc228c8011399a789d0121b1dfed49bcc63f77179ebe86fdab93d9643685"
+    },
+    "server.js": {
+      "reason": "Local HTTP mapping, revision stream and loopback checks",
+      "ids": [
+        "models.list",
+        "models.todo",
+        "todos.create",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.moveAfter",
+        "todos.setDueDate",
+        "todos.createMany",
+        "todos.restore",
+        "todos.receipt",
+        "todos.moveToTop"
+      ],
+      "sha256": "242ef85ac0189a3d9edc51190ad3206991a311d5d423808f00f939b9660b4021"
+    },
+    "src/list.js": {
+      "reason": "Authoritative commands, saved-row notification and local reads",
+      "ids": [
+        "todos.items",
+        "todos.create",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.moveAfter",
+        "todos.setDueDate",
+        "todos.createMany",
+        "todos.restore",
+        "todos.receipt",
+        "todos.changes",
+        "todos.context",
+        "todos.moveToTop"
+      ],
+      "sha256": "93395f32cb3f616faf515c6ccc0c8f71058927b8ad92d7dc61c102e081e0dc95"
+    },
+    "src/model.js": {
+      "reason": "Field validation, filter semantics and UTC dates",
+      "ids": [
+        "models.todo",
+        "todos.items",
+        "todos.countDueThisWeek",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.moveAfter",
+        "todos.setDueDate",
+        "todos.createMany",
+        "todos.restore",
+        "todos.receipt",
+        "todos.moveToTop"
+      ],
+      "sha256": "7f23c400decb0eaa789a395a1efab0f8239b6ce8fa1366e934990febe82d3006"
+    },
+    "index.html": {
+      "reason": "Toolbar and filter labels",
+      "ids": [
+        "places.list",
+        "guides.filter",
+        "guides.createTodo"
+      ],
+      "sha256": "ade15a9fa58cb93802edb0bc3f4ef03beb597df419a7650ca8557042b7ac5600"
+    },
+    "src/main.js": {
+      "reason": "Filter selection, incremental saved-row updates, progress and keyboard contexts",
+      "ids": [
+        "places.list",
+        "todos.filter",
+        "guides.change",
+        "views.todoRow",
+        "technology.daybook",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.moveAfter",
+        "todos.setDueDate",
+        "todos.createMany",
+        "todos.restore",
+        "todos.changes",
+        "todos.context",
+        "todos.moveToTop"
+      ],
+      "sha256": "fdb500bbb06a377ec289062b886e048cf73e479d1edb6a92658c00064e87f58e"
+    },
+    "src/TodoForm.morph": {
+      "reason": "Title and Save control",
+      "ids": [
+        "guides.createTodo"
+      ],
+      "sha256": "9209bb1218fe5210df962f060bb4453723f623ceda39ba19333e9223cec159f3"
+    },
+    "src/TodoRow.morph": {
+      "reason": "ID, checkbox and escaped title",
+      "ids": [
+        "views.todoRow",
+        "guides.change",
+        "views.todoList"
+      ],
+      "sha256": "6a97ce3696cffb88fa15af85dbb2e4806e8da3f796d7173e7efdfd9bbe169d72"
+    },
+    "src/TodoList.morph": {
+      "reason": "Full list and named rows placeholder for targeted inserts and snapshots",
+      "ids": [
+        "places.list",
+        "views.todoList",
+        "views.todoRow"
+      ],
+      "sha256": "31a7f97b631c5812395ed7471a4b6d57403ddf1c083fa0c7f95531c5e7df1e71"
+    },
+    "agent/runtime.js": {
+      "reason": "Binding map and UTC count",
+      "ids": [
+        "todos.countDueThisWeek",
+        "todos.filter",
+        "todos.create",
+        "todos.setCompleted",
+        "views.todoList",
+        "views.todoRow",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.moveAfter",
+        "todos.setDueDate",
+        "todos.createMany",
+        "todos.restore",
+        "todos.receipt",
+        "todos.changes",
+        "todos.context",
+        "todos.moveToTop"
+      ],
+      "sha256": "7ec8343eb46950b1bf81b5fc6479a6a777e4a41acb9c370cf72d8dd32f6988ff"
+    },
+    "agent/guides.js": {
+      "reason": "Visible evidence and submission correlation",
+      "ids": [
+        "guides.createTodo",
+        "guides.change",
+        "guides.filter"
+      ],
+      "sha256": "62bb0cc35ed2c05217b1e26c7727c3d9a7d37be14fc554fd6d3534136686aa56"
+    },
+    "src/task-view.js": {
+      "reason": "Shared Morph row rendering and date labels",
+      "ids": [
+        "views.todoList",
+        "views.todoRow",
+        "todos.setDueDate"
+      ],
+      "sha256": "e60bae942f2db173d14b5a9a110f712737378c642c1a4ba30a7d3f30fe74042b"
+    },
+    "src/task-list.css": {
+      "reason": "Scoped styles shared with live rows",
+      "ids": [
+        "views.todoList",
+        "views.todoRow"
+      ],
+      "sha256": "406dfa762ebabcbba4fe8828806f11418a1bdae9d23039bfe96ace0d0da30b63"
+    },
+    "src/hills.svg": {
+      "reason": "Packaged illustration",
+      "ids": [
+        "views.todoList"
+      ],
+      "sha256": "f4984e79e9f27f0889fa8e45620db29b0289493c985f9e8886f13e6b298c536f"
+    },
+    "agent/snapshot.js": {
+      "reason": "Read-only projection and text alternative",
+      "ids": [
+        "views.todoList"
+      ],
+      "sha256": "6b5f3ad86a23359f3f8cde8297c7031065691a85c94752e3a838bb0d0c6e523c"
+    },
+    "agent/snapshot.css": {
+      "reason": "Full chat card header and illustration layout",
+      "ids": [
+        "views.todoList"
+      ],
+      "sha256": "5fce5926742d3ea5f35985d9e095e1dcc14b0f0872bfed1ccfb3dc4c2a95a5c8"
+    },
+    "agent/TodoSnapshot.morph": {
+      "reason": "Snapshot header and list slot",
+      "ids": [
+        "views.todoList"
+      ],
+      "sha256": "9b9427012e1b3b9564bf79102cd6af78c65f132f76b648031092081cef177b4d"
+    },
+    "agent/channel.js": {
+      "reason": "Tab-scoped message handling, status, reconnect and explicit teardown",
+      "ids": [
+        "places.list",
+        "todos.create",
+        "todos.filter",
+        "todos.setCompletedMany",
+        "todos.deleteMany"
+      ],
+      "sha256": "4a9ca48b0b47e50b3bc589001e955aa45ae0fe30d300ed7a9559ba238682b286"
+    },
+    "bridge.js": {
+      "reason": "Local origin, stable tab identity, heartbeat and request correlation",
+      "ids": [
+        "places.list",
+        "todos.create",
+        "todos.filter"
+      ],
+      "sha256": "ff76420db912ea380512c86a2bcb92536cebf2cbb15860a091da7b750938aa77"
+    },
+    "vite.config.js": {
+      "reason": "Vite connections and build identity and public catalog discovery",
+      "ids": [
+        "places.list",
+        "todos.create",
+        "todos.filter",
+        "models.list",
+        "models.todo",
+        "views.todoRow",
+        "views.todoList",
+        "todos.context",
+        "todos.changes",
+        "todos.receipt",
+        "todos.items",
+        "todos.countDueThisWeek",
+        "todos.createMany",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveToTop",
+        "todos.moveAfter",
+        "todos.setDueDate"
+      ],
+      "sha256": "236a97548f21c2210807e21de39d8417ba67dfcca5b4d5a5150a7b323fe62db2"
+    },
+    "../../skills/use-agentic-interface/scripts/call.mjs": {
+      "reason": "Private local transport, pinned socket lookup before dispatch and timing",
+      "ids": [
+        "places.list",
+        "todos.create",
+        "todos.filter"
+      ],
+      "sha256": "5f5f5171603e4e109df05dcf429e22bfacd48a2a1cefc325ef8b22189a99d62f"
+    },
+    "src/provision.js": {
+      "reason": "Independent browser grant and tab approval, reload, navigation and revocation and public catalog discovery",
+      "ids": [
+        "places.list",
+        "todos.items",
+        "todos.create",
+        "todos.setCompleted",
+        "todos.countDueThisWeek",
+        "models.list",
+        "models.todo",
+        "views.todoRow",
+        "views.todoList",
+        "todos.context",
+        "todos.changes",
+        "todos.receipt",
+        "todos.createMany",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveToTop",
+        "todos.moveAfter",
+        "todos.setDueDate",
+        "todos.filter"
+      ],
+      "sha256": "e626d2898aec0be29caed44d282d1f541f5624124f11a95c2ca3a3e28417fd7d"
+    },
+    "agent/row.js": {
+      "reason": "Compact Morph row, detached controls, text and shared snapshot styles",
+      "ids": [
+        "views.todoRow",
+        "views.todoList"
+      ],
+      "sha256": "8a630ec4771230d4cf3b68106c540f92431fbbc2016c752dbcb31bc675810d1d"
+    },
+    "agent/row.css": {
+      "reason": "Shared read-only row presentation",
+      "ids": [
+        "views.todoRow",
+        "views.todoList"
+      ],
+      "sha256": "14b61d463ddbe329465681191fb35eee10cf88ba190a84ad714a30b763c85a99"
+    },
+    "src/app.css": {
+      "reason": "Header connection state and mobile button layout",
+      "ids": [
+        "places.list"
+      ],
+      "sha256": "01e4e62aa3c5266097cac46ee81f736a7451460a2a7d09545355301d7cf8d4fe"
+    },
+    "agent/commands.js": {
+      "reason": "Reviewed operation bindings, input validators and completion checks",
+      "ids": [
+        "todos.create",
+        "todos.createMany",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveAfter",
+        "todos.setDueDate",
+        "todos.filter",
+        "todos.moveToTop"
+      ],
+      "sha256": "2c7fd1d4e8996efa5f5f6bdda517cf372080a220d9b493b0766b5511433d873b"
+    },
+    "agent/context.js": {
+      "reason": "Session-local changes, highlighted row references and expected values",
+      "ids": [
+        "todos.context",
+        "todos.changes",
+        "todos.deleteMany",
+        "todos.setDueDate",
+        "todos.setCompletedMany",
+        "views.todoList"
+      ],
+      "sha256": "3992ae2dc52dbe89d213aedfb6e0ef5bad3f39a112530309d12d0b89ba9afa63"
+    },
+    "agent/webmcp.js": {
+      "reason": "Browser grant only, scoped WebMCP count and abort signal",
+      "ids": [
+        "todos.countDueThisWeek"
+      ],
+      "sha256": "b8dbef502fa0d61b0b1f4ce63d1fc6c86f5e28213488a4bdede2f998e912d9b4"
+    },
+    "application.js": {
+      "reason": "Shared store, single commit path, revisions and application provisioner",
+      "ids": [
+        "models.list",
+        "models.todo",
+        "todos.receipt",
+        "todos.items",
+        "todos.countDueThisWeek",
+        "todos.create",
+        "todos.createMany",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveToTop",
+        "todos.moveAfter",
+        "todos.setDueDate"
+      ],
+      "sha256": "dbd4ea1b5e2a55517a6fc7eebfd969984444f1930775b5a0dee59ecab7d65779"
+    },
+    "src/sync.js": {
+      "reason": "Ordinary list refresh after commits and reconnect",
+      "ids": [
+        "todos.items",
+        "todos.changes",
+        "places.list"
+      ],
+      "sha256": "2503f58f099585d2411589d1a54be543208e95c523d2f99f4b4da2248f6eac25"
+    },
+    "agent/weekly.js": {
+      "reason": "Shared calendar calculation without a screen",
+      "ids": [
+        "todos.countDueThisWeek"
+      ],
+      "sha256": "cabfb444635f7f2e89a4d13f6036c78ee694d3fb179cf18a442501b051e0c6aa"
+    },
+    "node/session.js": {
+      "reason": "Headless application catalog projection and approved operations",
+      "ids": [
+        "models.list",
+        "models.todo",
+        "todos.receipt",
+        "todos.items",
+        "todos.countDueThisWeek",
+        "todos.create",
+        "todos.createMany",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveToTop",
+        "todos.moveAfter",
+        "todos.setDueDate"
+      ],
+      "sha256": "d18bcedb82c93dc355226c9c89851b98b284df7991916d4d22b8b9f66ff8abe8"
+    },
+    "node/main.js": {
+      "reason": "Local owner-controlled stdio transport for application sessions",
+      "ids": [
+        "models.list",
+        "models.todo",
+        "todos.receipt",
+        "todos.items",
+        "todos.countDueThisWeek",
+        "todos.create",
+        "todos.createMany",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveToTop",
+        "todos.moveAfter",
+        "todos.setDueDate"
+      ],
+      "sha256": "b9e3bba5a5910dc91b6c68bd3e9130b7e557a77458e7ccae704e6c1eb8116f38"
+    },
+    "node/preview.js": {
+      "reason": "Optional browser instances sharing the Node application and its commit notifications",
+      "ids": [
+        "models.list",
+        "todos.items",
+        "todos.changes"
+      ],
+      "sha256": "613254eeb1c0816c6b9853a4ae11b990ff54ba67c877678c403f0665286a1757"
+    },
+    "agent/catalog.js": {
+      "reason": "Public model and direct contract projection, with content revision",
+      "ids": [
+        "models.list",
+        "models.todo",
+        "views.todoRow",
+        "views.todoList",
+        "todos.context",
+        "todos.changes",
+        "todos.receipt",
+        "todos.items",
+        "todos.countDueThisWeek",
+        "todos.create",
+        "todos.createMany",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveToTop",
+        "todos.moveAfter",
+        "todos.setDueDate",
+        "todos.filter"
+      ],
+      "sha256": "6eb7c974d7689df2c9feded07aee799d3893e2b0bf9a412750353e0e1220bdf4"
+    },
+    "agent/knowledge.js": {
+      "reason": "Per-page public manifest loading, shared initialization and retry",
+      "ids": [
+        "models.list",
+        "models.todo",
+        "views.todoRow",
+        "views.todoList",
+        "todos.context",
+        "todos.changes",
+        "todos.receipt",
+        "todos.items",
+        "todos.countDueThisWeek",
+        "todos.create",
+        "todos.createMany",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveToTop",
+        "todos.moveAfter",
+        "todos.setDueDate",
+        "todos.filter"
+      ],
+      "sha256": "2adeab46ae839e0597d3542d84b62a9c9d1ec90066bd0ef69518efaa76994ed0"
+    }
+  }
+}
