@@ -1,19 +1,43 @@
 {
   "name": "@peter.naydenov/agentic-interface",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.2.0",
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "description": "Portable skills that let AI agents discover and operate applications on demand",
+  "keywords": [
+    "ai",
+    "agent",
+    "skills",
+    "agentic",
+    "web-app",
+    "automation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PeterNaydenov/agentic-interface.git"
+  },
+  "homepage": "https://github.com/PeterNaydenov/agentic-interface#readme",
+  "bugs": {
+    "url": "https://github.com/PeterNaydenov/agentic-interface/issues"
+  },
+  "files": [
+    "skills"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "setup": "npm --prefix examples/daybook ci",
     "dev": "npm --prefix examples/daybook run dev --",
     "build": "npm --prefix examples/daybook run build",
     "preview": "npm --prefix examples/daybook run preview --",
     "check": "npm --prefix examples/daybook run check --",
-    "test": "npm --prefix examples/daybook test"
+    "test": "npm --prefix examples/daybook test",
+    "setup:all": "npm --prefix examples/daybook ci && npm --prefix examples/daybook-react ci && npm --prefix examples/benchmark ci",
+    "test:react": "npm --prefix examples/daybook-react test",
+    "bench": "npm --prefix examples/benchmark run bench --"
   },
   "license": "MIT",
   "author": "Peter Naydenov"
