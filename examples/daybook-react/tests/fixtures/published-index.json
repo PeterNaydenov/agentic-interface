@@ -1,0 +1,697 @@
+{
+  "format": 1,
+  "app": "daybook",
+  "appVersion": "0.1.0",
+  "build": "daybook-0.1.0",
+  "summary": "Manage the personal todo list. Read current tasks or ask for guided steps. Use saved IDs to distinguish duplicate titles.",
+  "access": [
+    {
+      "type": "well-known",
+      "provides": [
+        "knowledge"
+      ],
+      "approval": "none",
+      "url": "/.well-known/agentic-interface.json"
+    },
+    {
+      "type": "webmcp",
+      "tool": "agentic_interface",
+      "provides": [
+        "knowledge"
+      ],
+      "approval": "none"
+    },
+    {
+      "type": "page-hook",
+      "name": "provideAgent",
+      "url": "/",
+      "provides": [
+        "knowledge",
+        "session"
+      ],
+      "scopes": [
+        "application",
+        "instance"
+      ],
+      "approval": "user",
+      "lifetime": "PT30M"
+    },
+    {
+      "type": "local-bridge",
+      "provides": [
+        "session"
+      ],
+      "scopes": [
+        "application",
+        "instance"
+      ],
+      "approval": "user",
+      "network": "loopback"
+    }
+  ],
+  "entries": [
+    {
+      "id": "models.list",
+      "kind": "model",
+      "summary": "Personal list owned by this single-user demo.",
+      "scope": "application",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "const": "personal"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "models.todo",
+      "kind": "model",
+      "summary": "One task in the personal list.",
+      "scope": "application",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Assigned on save. Titles can repeat."
+          },
+          "listId": {
+            "type": "string",
+            "description": "Owned by the current list."
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Trimmed title."
+          },
+          "completed": {
+            "type": "boolean",
+            "default": false,
+            "description": "False means open."
+          },
+          "dueDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "UTC calendar day. Null means no deadline."
+          }
+        },
+        "required": [
+          "id",
+          "listId",
+          "title",
+          "completed",
+          "dueDate"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "views.todoRow",
+      "kind": "view",
+      "summary": "Render one read-only task by saved ID, without the list header. The checkbox shows completion. Today and Tomorrow use UTC.",
+      "scope": "instance",
+      "renderable": true
+    },
+    {
+      "id": "views.todoList",
+      "kind": "view",
+      "summary": "Render a filter, ordered IDs or current selection. Include preview set to delete with IDs or selection for a read-only deletion preview.",
+      "scope": "instance",
+      "renderable": true
+    },
+    {
+      "id": "todos.context",
+      "kind": "query",
+      "summary": "Read visible filter, place, draft presence and highlighted task count. Use the selection reference for 1\u2013100 highlighted task titles. Refresh after a change.",
+      "scope": "instance",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "todos.changes",
+      "kind": "query",
+      "summary": "Read the last 50 tab-local saves and external refreshes by sequence. UI includes guided work. External refreshes may combine changes. If missed, refresh context and relevant records. Every run and status result reports the current sequence. A jump beyond your own writes means the page or another writer changed the list.",
+      "scope": "instance",
+      "input": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "todos.receipt",
+      "kind": "query",
+      "summary": "Check a createMany mutation ID without replay. Receipts last for the life of this list. Unknown can mean still in progress.",
+      "scope": "application",
+      "input": {
+        "type": "object",
+        "properties": {
+          "mutationId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          }
+        },
+        "required": [
+          "mutationId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "todos.items",
+      "kind": "query",
+      "summary": "Read current tasks, optionally filtered by completion. Never changes a visible filter.",
+      "scope": "application",
+      "input": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "enum": [
+              "All",
+              "Open",
+              "Completed"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "todos.countDueThisWeek",
+      "kind": "query",
+      "summary": "Count open tasks due this UTC week, Monday inclusive to next Monday exclusive. Ignore undated tasks.",
+      "scope": "application",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "todos.create",
+      "kind": "operation",
+      "summary": "Save one open task without a deadline. Returns the saved ID. Open views update in place.",
+      "scope": "application",
+      "direct": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false
+        },
+        "requires": [
+          "Personal list ready"
+        ],
+        "effects": [
+          "Save and insert a task"
+        ],
+        "completion": {
+          "check": "todoSaved",
+          "summary": "Saved ID belongs to an open task with the trimmed title."
+        }
+      }
+    },
+    {
+      "id": "todos.createMany",
+      "kind": "operation",
+      "summary": "Prepend 1\u2013100 open tasks in display order with one save. Supply a fresh lowercase UUID v4 mutationId before dispatch. After a lost reply read todos.receipt.",
+      "scope": "application",
+      "direct": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "mutationId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "titles": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "required": [
+            "mutationId",
+            "titles"
+          ],
+          "additionalProperties": false
+        },
+        "requires": [
+          "Personal list ready. Keep the mutation ID for recovery. Titles may repeat."
+        ],
+        "effects": [
+          "Create all or none. A duplicate key with the same trimmed titles returns the original IDs. Different titles fail."
+        ],
+        "completion": {
+          "check": "groupSaved",
+          "summary": "The original ordered IDs are committed. A historical receipt makes no claim about current rows."
+        }
+      }
+    },
+    {
+      "id": "todos.setCompleted",
+      "kind": "operation",
+      "summary": "Complete or reopen one task by ID.",
+      "scope": "application",
+      "direct": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "completed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "completed"
+          ],
+          "additionalProperties": false
+        },
+        "requires": [
+          "Item exists in the list"
+        ],
+        "effects": [
+          "Persist the requested checkbox state"
+        ],
+        "completion": {
+          "check": "stateSaved",
+          "summary": "The saved ID and completion flag match the request."
+        }
+      }
+    },
+    {
+      "id": "todos.setCompletedMany",
+      "kind": "operation",
+      "summary": "Complete or reopen 1\u2013100 tasks in one save by saved IDs or exact unique titles.",
+      "scope": "application",
+      "instanceInputs": [
+        "selection",
+        "filter"
+      ],
+      "direct": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            },
+            "titles": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            },
+            "completed": {
+              "type": "boolean"
+            },
+            "filter": {
+              "enum": [
+                "All",
+                "Open",
+                "Completed"
+              ],
+              "description": "Instance only. Select this filter in the connected tab after the save. evidence.visible reports it. A failed view check never undoes the save."
+            },
+            "selection": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "description": "Instance only. A live selection reference from todos.context in the connected tab."
+            }
+          },
+          "required": [
+            "completed"
+          ],
+          "oneOf": [
+            {
+              "required": [
+                "ids"
+              ]
+            },
+            {
+              "required": [
+                "titles"
+              ]
+            },
+            {
+              "required": [
+                "selection"
+              ]
+            }
+          ],
+          "additionalProperties": false
+        },
+        "requires": [
+          "Every target must match exactly one task. For duplicate titles, use saved IDs."
+        ],
+        "effects": [
+          "Change all targets in one commit or none. Open views keep their own filters."
+        ],
+        "completion": {
+          "check": "batchSaved",
+          "summary": "Every target has the requested state."
+        }
+      }
+    },
+    {
+      "id": "todos.deleteMany",
+      "kind": "operation",
+      "summary": "Delete 1\u2013100 tasks together by saved IDs or exact unique titles. Keeps an undo copy for 24 hours.",
+      "scope": "application",
+      "instanceInputs": [
+        "selection"
+      ],
+      "direct": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            },
+            "titles": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            },
+            "selection": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "description": "Instance only. A live selection reference from todos.context in the connected tab."
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "ids"
+              ]
+            },
+            {
+              "required": [
+                "titles"
+              ]
+            },
+            {
+              "required": [
+                "selection"
+              ]
+            }
+          ],
+          "additionalProperties": false
+        },
+        "requires": [
+          "User requested deletion of specific tasks. Each must match exactly one task. Use IDs for duplicate names."
+        ],
+        "effects": [
+          "Delete the whole batch or nothing. Use todos.restore with the returned recovery ID."
+        ],
+        "completion": {
+          "check": "batchDeleted",
+          "summary": "The deleted IDs are absent from the saved list."
+        }
+      }
+    },
+    {
+      "id": "todos.restore",
+      "kind": "operation",
+      "summary": "Undo one deletion by recovery ID within 24 hours. Restore exact IDs and positions once.",
+      "scope": "application",
+      "direct": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "recoveryId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "recoveryId"
+          ],
+          "additionalProperties": false
+        },
+        "requires": [
+          "User requested restoration. The surviving list must still have the same IDs in the same order."
+        ],
+        "effects": [
+          "Restore all removed tasks and preserve later edits to remaining records. Expired, used or conflicting requests change nothing."
+        ],
+        "completion": {
+          "check": "rowsRestored",
+          "summary": "All restored IDs are present in saved order."
+        }
+      }
+    },
+    {
+      "id": "todos.moveToTop",
+      "kind": "operation",
+      "summary": "Move one task to the top of the saved list by ID or exact unique title.",
+      "scope": "application",
+      "direct": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "required": [
+                "title"
+              ]
+            }
+          ],
+          "additionalProperties": false
+        },
+        "requires": [
+          "Use a saved ID for duplicate titles."
+        ],
+        "effects": [
+          "Move one record to the first position and preserve the relative order of all other tasks."
+        ],
+        "completion": {
+          "check": "firstSaved",
+          "summary": "The identified record is first in saved order."
+        }
+      }
+    },
+    {
+      "id": "todos.moveAfter",
+      "kind": "operation",
+      "summary": "Move one task directly after another in saved order, by distinct saved IDs.",
+      "scope": "application",
+      "direct": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "afterId": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "id",
+            "afterId"
+          ],
+          "additionalProperties": false
+        },
+        "requires": [
+          "Both task IDs exist and differ."
+        ],
+        "effects": [
+          "Change only the position of id. Views still apply their filters."
+        ],
+        "completion": {
+          "check": "orderSaved",
+          "summary": "The saved IDs are adjacent in order."
+        }
+      }
+    },
+    {
+      "id": "todos.setDueDate",
+      "kind": "operation",
+      "summary": "Set or clear (null) one YYYY-MM-DD deadline for 1\u2013100 tasks by saved IDs or exact unique titles. No time of day.",
+      "scope": "application",
+      "instanceInputs": [
+        "selection"
+      ],
+      "direct": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            },
+            "titles": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            },
+            "dueDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "description": "UTC calendar day. Null means no deadline."
+            },
+            "selection": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "description": "Instance only. A live selection reference from todos.context in the connected tab."
+            }
+          },
+          "required": [
+            "dueDate"
+          ],
+          "oneOf": [
+            {
+              "required": [
+                "ids"
+              ]
+            },
+            {
+              "required": [
+                "titles"
+              ]
+            },
+            {
+              "required": [
+                "selection"
+              ]
+            }
+          ],
+          "additionalProperties": false
+        },
+        "requires": [
+          "Every target must match exactly one task. Use IDs for duplicate names."
+        ],
+        "effects": [
+          "Set every target together or none. Order and completion are unchanged."
+        ],
+        "completion": {
+          "check": "dueDateSaved",
+          "summary": "Each target has the requested UTC calendar date or null."
+        }
+      }
+    },
+    {
+      "id": "todos.filter",
+      "kind": "operation",
+      "summary": "Switch the current tab's list filter directly or teach the steps. For an off-screen query use todos.items.",
+      "scope": "instance",
+      "direct": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "filter": {
+              "enum": [
+                "All",
+                "Open",
+                "Completed"
+              ]
+            }
+          },
+          "required": [
+            "filter"
+          ],
+          "additionalProperties": false
+        },
+        "requires": [
+          "List visible"
+        ],
+        "effects": [
+          "Changes visible rows"
+        ],
+        "completion": {
+          "check": "filterVisible",
+          "summary": "Requested filter is selected."
+        }
+      }
+    }
+  ],
+  "revision": "599cc3bd8243cf0f9ea942c839acf18afc05961d183c7c1d58032eb8245faba8"
+}
