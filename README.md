@@ -235,3 +235,13 @@ See [security and privacy](SECURITY.md) for details.
 - [Daybook](examples/daybook/README.md), the example app.
 - [Changelog](CHANGELOG.md), [migration guide](MIGRATION.md) and
   [contributing](CONTRIBUTING.md).
+
+
+
+## Credits
+'agentic-interface' was created and supported by Peter Naydenov.
+
+
+
+## License
+'agentic-interface' is released under the [MIT License](LICENSE).
