@@ -3,6 +3,54 @@
 Changes are grouped by repository release. The resource format has its own
 version. See the [migration guide](MIGRATION.md) for compatibility.
 
+## 0.2.0 (2026-12-20)
+
+### Added
+
+- [Daybook in plain React](examples/daybook-react/README.md): the same app,
+  made agent-ready by a fresh agent from the two skills alone. It publishes the
+  same task catalog, so the same agents and scripts work with both versions.
+- A [benchmark](examples/benchmark/README.md) that builds both apps and
+  compares size, load, memory, interactions and agent operations with 7, 1,000
+  and 10,000 tasks. Runs are saved, and `--compare` reports every metric before
+  and after a change. Root scripts `setup:all`, `test:react` and `bench`.
+- A [local tab connection reference](skills/agentic-interface/references/local-bridge.md)
+  in the integration skill: socket names and directory, request format,
+  timeouts, the connection request, tab identity and a security checklist.
+  Until now the protocol was only defined by the operating skill's client.
+- A [public index schema](skills/agentic-interface/references/public-index.schema.json)
+  and `check.mjs --index`, which also verifies that `revision` hashes the
+  index content.
+- The runtime reference documents the return value of every session method,
+  what `visible` and `sequence` mean, how an approval `lifetime` relates to
+  grants, the WebMCP browser API and how to render previews with React, Vue
+  or Svelte components.
+- The resource reference explains how item controls are found, treats guides
+  as states (a step is skipped when its outcome is already true) and lists
+  the fields of the public index per entry kind.
+- The performance reference has a “cost per item” section: helpers created
+  once outside per-row code, one row per changed record, rows reused by key
+  on view switches, one update per batch and fewer template text nodes.
+  Verification adds a scaling check with about 10 and 1,000 records and
+  structural tests for rows touched, update passes and kept rows.
+
+### Changed
+
+- The operating skill's handshake reports a declined approval as
+  `{ connected: false, reason }` instead of failing.
+- `call.mjs` adds `socketDirectory` to `not_connected`, so a different
+  `TMPDIR` between the agent and the app is easy to spot.
+- Daybook uses Morph 4.1.0. Its date labels share one formatter instead of
+  building one per row, a filter switch keeps the rows both views share and
+  renders only the missing ones in one pass, and a batch of new tasks is one
+  render. New tests check that one change touches one row and that a filter
+  switch keeps shared rows.
+- Daybook uses vite-plugin-morph 0.8.0 with `template.collapseWhitespace`, so
+  template indentation no longer becomes text nodes in every task row.
+- Daybook uses Data Pool 2.5.0 in freeze mode: a save copies only the changed
+  tasks and reads share the frozen list instead of copying it. The agent's
+  filter check reads the DOM only, without forcing a layout of the whole list.
+
 ## 0.1.0 (2026-12-20)
 
 First public release.
