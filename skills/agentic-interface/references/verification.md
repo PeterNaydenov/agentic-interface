@@ -20,7 +20,7 @@ Check the following before handing off.
    cannot establish behavior.
 7. Repeat a familiar task on an approved connection. Check that the host
    skips redundant discovery and that a verified receipt ends the work.
-   For a batch, count backend writes and view updates. Test a stale target,
+   For a batch, count backend writes and view update passes: one each. Test a stale target,
    a slow response and user navigation during the save. Verify that a late
    receipt never causes a second write. Use the [performance comparison
    procedure](performance.md#prove-the-improvement) for timing claims.
@@ -33,6 +33,15 @@ Check the following before handing off.
 10. Verify optional browser tools with the API missing, registration
     failing, access denied and access revoked. Retain the old callback
     and confirm it can no longer read or mutate.
+11. Check that update cost does not grow with the data. Run the same single
+    change, batch and view switch with about 10 and about 1,000 records. A
+    single change should take about the same time at both sizes and touch
+    one row; a view switch may grow at most with the rows it adds or
+    removes, and keeps the rows both views share. Profile anything that
+    grows faster, name the functions with the most self time, and see
+    [cost per item](performance.md#keep-the-cost-per-item-flat). Prefer
+    structural tests (rows touched, update passes, kept elements) over
+    timing limits.
 
 ## Optional Node checker
 
@@ -46,9 +55,11 @@ SKILL=.agents/skills/agentic-interface
 node "$SKILL/scripts/check.mjs" agent/manifest.json
 node "$SKILL/scripts/check.mjs" agent/manifest.json evidence.json --record
 node "$SKILL/scripts/check.mjs" agent/manifest.json evidence.json
+node "$SKILL/scripts/check.mjs" --index dist/.well-known/agentic-interface.json
 ```
 
-Adjust the paths to your project. The middle command updates the reviewed source
+Adjust the paths to your project. The last command checks the built public
+index against its schema and confirms its `revision` hashes the content. The middle command updates the reviewed source
 hashes in the evidence file. Check the resulting diff before committing it.
 Other environments can validate the same schemas, links and evidence using
 native tooling.

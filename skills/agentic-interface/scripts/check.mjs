@@ -27,6 +27,26 @@ function validate(doc) {
   if (!valid(doc)) throw new Error(validator.errorsText(valid.errors, { separator: '\n' }))
 }
 
+// The published projection: schema, unique IDs and a revision that hashes
+// the rest of the index exactly as served.
+const indexer = formats(new Ajv({ strictRequired: false }))
+indexer.addSchema(schema, 'manifest.schema.json')
+const validIndex = indexer.compile(json(new URL('../references/public-index.schema.json', import.meta.url)))
+
+export function checkIndex(file) {
+  const index = json(file)
+  if (!validIndex(index)) throw new Error(indexer.errorsText(validIndex.errors, { separator: '\n' }))
+  const ids = new Set()
+  for (const { id } of index.entries) {
+    if (ids.has(id)) throw new Error('Duplicate ID: ' + id)
+    ids.add(id)
+  }
+  const { revision, ...rest } = index
+  const hash = createHash('sha256').update(JSON.stringify(rest)).digest('hex')
+  if (hash !== revision) throw new Error('Revision does not match the index content: expected ' + hash)
+  return index.entries.length
+}
+
 export function check(file, evidence, record = false) {
   const doc = json(file)
   validate(doc)
@@ -151,10 +171,16 @@ export function check(file, evidence, record = false) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [file, evidence, flag, extra] = process.argv.slice(2)
   try {
-    if (!file || evidence?.startsWith('--') || (flag && flag !== '--record') || extra) {
-      throw new Error('Usage: node check.mjs manifest.json [evidence.json [--record]]')
+    if (file === '--index') {
+      if (!evidence || flag) throw new Error('Usage: node check.mjs --index agentic-interface.json')
+      console.log('Verified public index with', checkIndex(evidence), 'entries')
+    } else {
+      if (!file || evidence?.startsWith('--') || (flag && flag !== '--record') || extra) {
+        throw new Error('Usage: node check.mjs manifest.json [evidence.json [--record]]\n' +
+          '       node check.mjs --index agentic-interface.json')
+      }
+      console.log('Verified', check(file, evidence, flag === '--record').size, 'entries')
     }
-    console.log('Verified', check(file, evidence, flag === '--record').size, 'entries')
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1

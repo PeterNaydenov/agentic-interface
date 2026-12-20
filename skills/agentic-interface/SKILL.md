@@ -2,7 +2,7 @@
 name: agentic-interface
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 description: Design, retrofit, optimize, or maintain an optional agent interface for an application. Use when exposing tasks to agents, generating app knowledge from code and library skills, connecting direct commands and guided UI flows, or reducing latency in agent interactions across frameworks.
 ---
 
@@ -92,12 +92,14 @@ separate. See [recovery and context](references/runtime.md#recovery-and-context)
    dependencies in the contract.
    When a result benefits from the app's visual design, expose an optional
    read-only view using the app's own renderer and a scoped subset of its CSS.
-   Check for reusable fragments such as named Morph placeholders before
-   creating a separate chat template.
+   Check for reusable fragments such as named Morph placeholders, or render
+   the app's own component into a detached element, before creating a
+   separate chat template.
    List each place's important controls by role and accessible name. For
    guided steps, demonstrations and `point`, copy
    [`assets/guide.js`](assets/guide.js) into the app's lazy agent runtime. Write reviewed guides only for multi-step
-   tasks.
+   tasks. To let a local agent operate an approved tab through the
+   operating skill, follow [local-bridge](references/local-bridge.md).
 5. Run [verification](references/verification.md) against the production build.
    Check the manifest with the bundled checker when Node is available. Report
    the tasks and modes verified, any missing evidence, and how to reproduce.

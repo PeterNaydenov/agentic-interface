@@ -44,6 +44,34 @@ batch also saves network trips and commits. Running three writes concurrently
 can still cause three commits, race on shared state or hit a busy lock.
 Use concurrency for independent reads where supported.
 
+## Keep the cost per item flat
+
+An agent command is only as fast as the screen update it triggers, and an
+agent uses the same update paths as a person. Problems here hide with a few
+records and appear at a thousand. Check every path a command or batch runs:
+
+- **Work done once per row.** Create formatters, collators, regular
+  expressions and similar helpers once, outside per-row code. In one
+  measured app, `toLocaleDateString` per row (which builds a new
+  `Intl.DateTimeFormat` each call) took 30–40% of a full redraw.
+- **One record, one row.** A change to one record should touch that record's
+  row and the totals, not re-render or re-compare the whole list.
+- **Reuse rows by key.** When a filter, sort or batch result shows many of
+  the rows already on screen, keep those elements, remove the ones that no
+  longer match and render only the missing rows, together, in one pass.
+  Rebuilding the list as one string is simpler but redoes work for every
+  row that stays.
+- **One batch, one update.** Apply all of a batch's changes to the store and
+  notify the view once. Render new rows of a batch in one call, not one call
+  per row.
+- **Fewer nodes.** Template formatting such as line breaks and indentation
+  between tags can become text nodes. Remove them in the build when the
+  layout does not depend on them.
+
+Profile before optimizing: run the slow interaction with about 1,000 records
+and read the functions with the most self time. Application code, the UI
+library and the browser's own parsing and layout each need different fixes.
+
 ## Use the project's existing tools
 
 Check installed versions and library skills before choosing an implementation.
@@ -79,7 +107,14 @@ waiting for the agent to issue the command. Remeasure on the target app.
 
 Prefer stable regression tests for redundant calls, writes and renders.
 Choose time limits only when the project has a representative environment
-and a defined response target.
+and a defined response target. Structural checks hold at any data size:
+count the rows a single change touches and the update passes a batch causes,
+and check that rows shared by two views survive a switch between them.
+
+Keep a repeatable benchmark that builds the app and measures the same
+scenarios on the same machine, and save each run. Rerun it after updating a
+UI library, the integration skill or the app, and compare against the saved
+run instead of reading two reports side by side.
 
 For a complete host trial, use the same agent, prompt, starting data and
 permissions. Timestamp request receipt, first tool dispatch, first observed

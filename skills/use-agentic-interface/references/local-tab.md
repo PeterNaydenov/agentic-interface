@@ -20,6 +20,12 @@ the tab they want to use. Leave the decision to them. After approval, call
 automatically after a dismissal. `no_visible_tab` means no eligible tab was
 open. Ask the user to bring the intended tab forward. `busy` means an earlier
 request is still being delivered. Wait briefly, then check with `["overview"]`.
+`not_connected` means no socket answered at the expected path, which the
+error reports as `socketDirectory`. If the app is running and the user
+approved, this host probably uses a different temporary directory (`TMPDIR`)
+than the app's server, for example inside a sandbox. Say so and ask the user
+to run the helper with the same `TMPDIR` as the app.
+Use the same host spelling as the tab (`localhost` or `127.0.0.1`).
 
 Use public discovery for detection alone. Use `["overview"]` without a tab to
 check for an existing connection without asking for access.

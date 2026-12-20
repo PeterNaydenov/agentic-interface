@@ -42,10 +42,24 @@ Give each place a `controls` list: a manifest-unique `id`, ARIA `role`,
 accessible `name` (optionally with `{field}` values from a request), `purpose`,
 optional `operations` and `item: true` for a control inside one record. Derive
 controls from the UI source and keep their names in the published locale.
+
+An item control is found in two steps: first the record's container, by the
+`id` in the request or step values (for example the list row with that ID),
+then the control by role and name inside it. Omit `name` when the role alone
+is unique within one record, such as a row's only checkbox; its accessible
+name may be record data such as a title, which is not a request input. The
+runtime documents how it finds the container, and the checker requires that
+every `{field}` in a name comes from the guide's input or step values.
+
 Give guide steps a `target: { "control": "…", "values": { … } }` and an
 `action` for demonstrations: `press`, `type` with `text`, or a final `show`
-that points at the saved record. Write guides
-only for multi-step tasks. Single steps use `point` on a declared control.
+that points at the saved record. A guide is a list of states, not a script:
+the runtime observes the page and presents the first step whose outcome is
+not already true. A step such as “choose All” is skipped when the record is
+already visible. Write each step's `observe` so that check is possible.
+Prefer guides for tasks of two or more steps; use `point` to show a single
+control. When an operation must still offer guided mode for one control, use
+that step plus a final `show` step.
 
 An entry may instead be an index stub with `id`, `kind`, `summary` and `file`
 (e.g. `tasks/save.json`). The relative file holds `{"build":"inbox-1","entry":{…}}`
@@ -89,10 +103,25 @@ same projection. Avoid automatic fetches. Keep private catalogs behind
 existing authorization.
 
 Project a reviewed, allowlisted subset from the source manifest. Use
-`format`, `app`, `build`, a content `revision`, `summary` and `entries`.
-Include public model schemas, query inputs, scope and common direct task
-contracts. Keep guide bodies, renderers, binding paths, live records and
-credentials out. Copy the manifest's optional typed `access` routes. Each
+`format`, `app`, optional `appVersion`, `build`, a content `revision`,
+`summary`, optional `access` and `entries`. Publish only models, queries,
+operations and views. Each entry has `id`, `kind`, `summary`, `scope` and,
+where present, `instanceInputs`. Add per kind:
+
+| Kind | Extra public fields |
+| --- | --- |
+| model | `schema` |
+| query | `input` |
+| operation | `direct: { input, requires, effects, completion }` when direct mode exists |
+| view | `renderable: true` when the session can render it |
+
+Leave `result` schemas, guides, places, controls, `details`, bindings, split
+file paths, live records and credentials out: agents get the full reviewed
+entry, including `result`, from `describe` after connecting. A `completion`
+object may keep its opaque `check` key; it names a runtime check and reveals
+no code. Validate the emitted index with
+`node scripts/check.mjs --index dist/.well-known/agentic-interface.json`,
+which applies the [public index schema](public-index.schema.json). Copy the manifest's optional typed `access` routes. Each
 route has a `type` (`well-known`, `webmcp`, `page-hook` or `local-bridge`),
 what it `provides`, its `scopes` when it offers a session, whether it needs
 user `approval`, and optional `lifetime`, `network`, `name`, `tool` and

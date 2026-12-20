@@ -116,7 +116,13 @@ catalog without passing functions through the bridge.
 
 ```js
 (async () => {
-  const agent = await window.provideAgent()
+  let agent
+  try {
+    agent = await window.provideAgent()
+  } catch (error) {
+    // A declined approval rejects with a code such as 'access_denied'.
+    return { connected: false, reason: String(error?.message || error) }
+  }
   const methods = ['overview', 'describe', 'read', 'run', 'status', 'close']
   if (!methods.every(key => typeof agent?.[key] === 'function')) {
     return { connected: false, reason: 'Incompatible session' }

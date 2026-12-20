@@ -87,8 +87,9 @@ if (import.meta.main) {
     console.log(JSON.stringify(result))
   } catch (error) {
     const offline = ['ENOENT', 'ECONNREFUSED'].includes(error.code)
+    // Name the directory searched: a different TMPDIR is the usual cause.
     console.error(JSON.stringify(offline
-      ? { status: 'failed', code: 'not_connected' }
+      ? { status: 'failed', code: 'not_connected', socketDirectory: join(tmpdir(), 'agentic-' + process.getuid?.()) }
       : { status: 'unknown', code: error.code || error.message }))
     process.exitCode = 1
   }

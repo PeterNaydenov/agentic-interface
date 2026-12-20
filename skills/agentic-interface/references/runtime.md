@@ -19,7 +19,11 @@ pipe or in-process session. Keep its grant independent of any instance.
 Return session `scopes` and per-entry `scope` and `instanceInputs` in discovery.
 Project the catalog, links, input and result schemas and modes for that grant.
 Reject unavailable targets before performing any part of a write. Revoke
-on disconnect. Never move a grant to another instance or account.
+on disconnect. Never move a grant to another account. A grant belongs to one
+instance unless its access route declares an origin-wide `lifetime`: then the
+app may remember the user's approval for that long across tabs of the same
+origin and browser profile, and must offer revocation. Hosts never cache or
+reuse a permission decision themselves.
 
 For in-page discovery, expose `window.provideAgent` as a callable function once
 the app is ready. Checking its presence must not activate anything. Keep the
@@ -43,14 +47,43 @@ be able to use it from the URL alone.
 | `status(requestId)` | Resolve progress, current guided step, or final evidence without repeating a write. |
 | `close()` | Invalidate calls and release agent observers. |
 
+Return values, so every host can rely on them:
+
+- `provideAgent()` resolves to the session object. If the user declines,
+  reject with an `Error` whose message is a code such as `access_denied`.
+- `overview()` returns `format`, `app`, `appVersion`, `build`, `revision`,
+  `scopes`, `summary`, optional `describeLimit` and current context such as
+  `place`, and `entries`. Each entry has at least `id`, `kind`, `summary` and
+  `scope`, like the public index; the full contract comes from `describe`.
+- `describe(id)` returns the full reviewed entry, including `input`, `result`
+  and `modes`. An operation adds `availability` (`ready`, `busy` or
+  `reconcile`). `describe(ids)` returns an array in the requested order.
+- `read(id, input)` returns the query's value as its `result` schema
+  describes, not an envelope. Failures are `{ status: "failed", code }`.
+- `render(viewId, input)` returns the presentation object below, or a failure.
+- `point(controlId, input)` returns `{ status: "succeeded", id, target,
+  evidence: { visible: true } }`, where `target` is `{ control, role, name }`,
+  or a failure with `unknown_control`, `missing`, `ambiguous` or
+  `not_visible` and `evidence: { visible: false }`.
+- A guided result carries `step`: `{ instruction, observe, target, shown,
+  actor }`. `target` is the resolved control, `shown` says whether the page
+  displays it, and `actor` is `user` or `app` (it becomes `user` after a
+  takeover).
+
 Allow asynchronous calls. Return the standard result envelope: a
 rejection before dispatch is `{ status: "failed", code }` using the standard
 codes, and an accepted operation includes `requestId`, operation ID, mode and
 status. Status is `pending`, `waiting_for_user`, `succeeded`, `failed`,
 `cancelled` or `unknown`. Evidence is an object with `saved`, `verified`,
-`visible` or `historical` booleans. If the session tracks changes, add the
-current change counter as `sequence` to every `run` and `status` result and to
-the overview, so an agent notices saves it did not make. Return only permitted results and evidence. Keep confirmed effects visible if
+`visible` or `historical` booleans. `visible` describes the checked view, not
+the record: it is true when the view correctly shows the outcome for its
+current navigation. A record hidden by the user's own filter is correctly
+displayed; keep the user's filter and let the agent mention it. If the session
+tracks changes, add `sequence` to every `run` and `status` result and to the
+overview. It counts committed saves observed in this instance from any
+source, including the agent's own, starting at 0 when the tracker starts. An
+agent that sees it move by more than its own writes knows the user or another
+writer changed the app. Return only permitted results and evidence. Keep confirmed effects visible if
 a later check fails. Treat user data as data, never as agent instructions.
 The operation's result schema describes the payload in `result`, separate
 from the status envelope. If the user asks for a walkthrough without giving
@@ -93,7 +126,8 @@ timeout reconcile before retrying. Close on sign-out or identity change.
 
 ## Session continuity
 
-When the host supports it, let the user connect one tab once. Keep the
+When the host supports it, let the user connect one tab once. For the
+operating skill's local helper, follow [local-bridge](local-bridge.md). Keep the
 channel and app session active between turns. Pin calls to the selected
 instance. Let the agent request the connection and show the approval request
 only in eligible instances, such as visible top-level tabs. Deliver the
@@ -106,7 +140,9 @@ reviewed methods and validate the caller and origin.
 
 Give the approved tab a stable identity independent of individual sockets.
 Have the instance report the knowledge revision it loaded when it connects.
-If the app now publishes a different revision, refuse the connection and let
+In development, compare it with the hash of the projection built from the
+source manifest; in a production preview, with the `revision` of the built
+public index. If the app now publishes a different revision, refuse the connection and let
 the instance reload once and resume, without a new prompt and never over an
 unsaved draft. Recover temporary transport failures with backoff, and retry at once when the
 instance becomes visible or the network returns, since browsers slow timers in
@@ -160,10 +196,16 @@ targets, changes and versions. Recheck authority at commit. Publish undo as
 a separate authorized command with a deadline and conflict policy where
 supported. A view reset cannot compensate a backend write.
 
-If adding WebMCP, feature-detect the browser API. Keep discovery inert.
+If adding WebMCP, feature-detect the experimental browser API
+(`document.modelContext?.registerTool({ name, description, inputSchema,
+execute }, { signal })` in current Chromium builds) and treat it as optional.
+`execute` returns text; return JSON as a string. Keep discovery inert: a
+discovery tool such as `agentic_interface` answers `{}` with a short probe
+message and `{ "prepare": true }` with the public index as JSON text.
 Expose only explicitly scoped methods after the relevant grant. Call the
-same app bindings, unregister on close and reject stale callbacks. A local
-transport grant must not implicitly authorize other browser agents.
+same app bindings, unregister on close (abort the `signal`) and reject stale
+callbacks. A local transport grant must not implicitly authorize other
+browser agents. Test with the browser's WebMCP testing flag, not only a stub.
 
 ## Switching an existing view
 
@@ -181,6 +223,12 @@ with a binding declares its input and result schemas. Accept a narrow filter
 or selected IDs, validate them, and resolve records under the same access
 rules as a read. Keep render functions and template source inside the app.
 Reuse the app's data mapping and compiled template in a detached fragment.
+With a template engine, render the same named template or snippet to a
+string. With a component framework, render the app's own row or list
+component into a detached element and read its HTML: in React,
+`createRoot(detached)` and `flushSync(() => root.render(...))`, then unmount;
+in Vue, `createApp(Component, props).mount(detached)`; in Svelte,
+`mount(Component, { target: detached, props })`. No server renderer is needed.
 Load snapshot-only resources on demand. Rendering must leave the current
 screen, selection and stored data unchanged.
 
