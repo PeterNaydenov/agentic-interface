@@ -1,0 +1,48 @@
+{
+  "build": "daybook-react-0.1.0",
+  "entry": {
+    "id": "guides.create",
+    "kind": "guide",
+    "scope": "instance",
+    "summary": "Add a task with the New todo form.",
+    "related": [
+      "todos.create",
+      "places.list"
+    ],
+    "steps": [
+      {
+        "instruction": "Choose New todo to open the form.",
+        "observe": "The Title field appears with the cursor in it.",
+        "target": {
+          "control": "list.new"
+        },
+        "action": "press"
+      },
+      {
+        "instruction": "Type {title} in Title.",
+        "observe": "Title contains the requested text.",
+        "target": {
+          "control": "list.title"
+        },
+        "action": "type",
+        "text": "{title}"
+      },
+      {
+        "instruction": "Choose Save to add the task.",
+        "observe": "The form closes and the saved task appears at the top of the list.",
+        "target": {
+          "control": "list.save"
+        },
+        "action": "press"
+      },
+      {
+        "instruction": "{title} is saved at the top of your list.",
+        "observe": "The saved row is visible unless the Completed filter hides it.",
+        "target": {
+          "control": "list.taskCheckbox"
+        },
+        "action": "show"
+      }
+    ]
+  }
+}

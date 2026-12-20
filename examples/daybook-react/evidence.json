@@ -1,0 +1,197 @@
+{
+  "generator": "agentic-interface skill 0.1.0 (skills/agentic-interface), applied by a development agent; reviewed against code and the Playwright suite",
+  "versions": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "node": ">=24"
+  },
+  "skills": "No library skill applies: React and Vite ship none that this integration relied on. The ecosystem libraries (Morph, Data Pool, Shortcuts, Cuts) are not used by this app.",
+  "decisions": [
+    "Public IDs, kinds, scopes, inputs, access routes and summaries copy the published Daybook catalog (tests/fixtures/published-index.json). Build is daybook-react-0.1.0 because the resources differ.",
+    "Result schemas are not part of the published catalog; they were chosen here and are published through describe.",
+    "Agent writes reuse useTodos().commit, the same save path as the form and checkboxes, so the server validators in server/model.js apply to every writer.",
+    "Snapshots render the app's TaskItem component into a detached React root with the already scoped task-list.css. No server renderer dependency.",
+    "evidence.visible means the tab shows each affected record as saved, or hides it per its own filter; hiddenByFilter lists the hidden ones.",
+    "Page-hook approval is remembered in localStorage for 30 minutes (route lifetime PT30M) across tabs; Disconnect revokes it everywhere. The local bridge link is per tab and never authorizes page-hook callers.",
+    "Selection references come from the text highlight over task rows and carry expected [title, completed, dueDate] values that the server compares at commit."
+  ],
+  "uncertainties": [
+    "WebMCP API shape (navigator.modelContext.registerTool with execute returning MCP content) is assumed from the early proposal; tested only with a stub.",
+    "The local-bridge wire protocol is inferred from use-agentic-interface/scripts/call.mjs and references/local-tab.md; the creation skill does not specify it."
+  ],
+  "sources": {
+    "tests/fixtures/published-index.json": {
+      "ids": [
+        "models.list",
+        "models.todo",
+        "views.todoRow",
+        "views.todoList",
+        "todos.context",
+        "todos.changes",
+        "todos.receipt",
+        "todos.items",
+        "todos.countDueThisWeek",
+        "todos.create",
+        "todos.createMany",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveToTop",
+        "todos.moveAfter",
+        "todos.setDueDate",
+        "todos.filter"
+      ],
+      "reason": "Published public contract that these entries must keep: IDs, kinds, scopes, inputs, direct requirements, effects and completion.",
+      "sha256": "79a449a5dd7b6d71c59673eb147065e29d6181f7cd9264cbd95f3ecd4171e41c"
+    },
+    "server/store.js": {
+      "ids": [
+        "models.list",
+        "models.todo",
+        "todos.items",
+        "todos.create",
+        "todos.createMany",
+        "todos.receipt",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.setDueDate",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveToTop",
+        "todos.moveAfter"
+      ],
+      "reason": "Record shape, server-assigned IDs, single list 'personal', atomic commits, receipts kept for the life of the list, 24 h undo, restore conflict on changed order, title resolution and expected-value checks.",
+      "sha256": "27daa63181f31c0407d7c9916c70615079476787fdbf1450e68bf1207fb7d9a6"
+    },
+    "server/model.js": {
+      "ids": [
+        "models.todo",
+        "todos.create",
+        "todos.createMany",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.setDueDate",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveToTop",
+        "todos.moveAfter",
+        "todos.receipt"
+      ],
+      "reason": "Validators for every command: trimmed non-empty titles, 1–100 unique targets, UTC calendar dates or null, UUID v4 keys, distinct move IDs, duplicate titles rejected.",
+      "sha256": "7f23c400decb0eaa789a395a1efab0f8239b6ce8fa1366e934990febe82d3006"
+    },
+    "server/api.js": {
+      "ids": [
+        "todos.items",
+        "todos.create",
+        "todos.createMany",
+        "todos.receipt",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.setDueDate",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveToTop",
+        "todos.moveAfter",
+        "todos.changes"
+      ],
+      "reason": "HTTP routing of each command, same-origin checks, error codes and the revision event stream that refreshes other tabs.",
+      "sha256": "615b2f3f91d4e43374d8ed8d60a89e79a82f2bf7e25b7ca7c127ec214461b9f7"
+    },
+    "src/todos.js": {
+      "ids": [
+        "models.todo",
+        "todos.create",
+        "todos.setCompleted",
+        "todos.changes",
+        "technology.react"
+      ],
+      "reason": "State owner: one save at a time (busy), uncertain saves block later ones (reconcile), external refresh on newer revisions, optional observer used for the change log.",
+      "sha256": "ee8c9fe8302675f9cfef96bc06a569b0877c1508d587a257c17e038e31563283"
+    },
+    "src/App.jsx": {
+      "ids": [
+        "places.list",
+        "todos.filter",
+        "todos.context",
+        "guides.create",
+        "guides.filter",
+        "technology.react"
+      ],
+      "reason": "Screen structure and accessible names: filter buttons with aria-pressed, New todo, Title, Cancel, Save; N and Escape keys; form closes after a save; filter is tab-local state.",
+      "sha256": "3d84d3203358f0196d70002d72abb5222672eee5000c56deb0ed71551ce920a0"
+    },
+    "src/task-view.jsx": {
+      "ids": [
+        "places.list",
+        "views.todoRow",
+        "views.todoList",
+        "guides.setCompleted"
+      ],
+      "reason": "Row markup shared with snapshots: checkbox labelled by the title, UTC Today/Tomorrow labels, filter matching.",
+      "sha256": "f11af49244cdf85d3351046f55e296faf7104a79b9d922ff5c8feef6b3eda360"
+    },
+    "src/task-list.css": {
+      "ids": [
+        "views.todoRow",
+        "views.todoList"
+      ],
+      "reason": "Scoped .daybook-tasks styles exported with snapshots.",
+      "sha256": "406dfa762ebabcbba4fe8828806f11418a1bdae9d23039bfe96ace0d0da30b63"
+    },
+    "src/agent/commands.js": {
+      "ids": [
+        "todos.items",
+        "todos.context",
+        "todos.changes",
+        "todos.receipt",
+        "todos.countDueThisWeek",
+        "todos.create",
+        "todos.createMany",
+        "todos.setCompleted",
+        "todos.setCompletedMany",
+        "todos.setDueDate",
+        "todos.deleteMany",
+        "todos.restore",
+        "todos.moveToTop",
+        "todos.moveAfter",
+        "todos.filter",
+        "views.todoRow",
+        "views.todoList"
+      ],
+      "reason": "Dispatch registry: each binding and completion check key, target resolution, selection references and evidence.",
+      "sha256": "eb7b6f7e469d8b75ecbc619605b6ce3974829f4ba1a79bea7b025021abe95d4c"
+    },
+    "src/agent/guided.js": {
+      "ids": [
+        "guides.create",
+        "guides.setCompleted",
+        "guides.filter",
+        "todos.create",
+        "todos.setCompleted",
+        "todos.filter"
+      ],
+      "reason": "Step completion observed from app state, correlation to the user's own submission, takeover and cancellation.",
+      "sha256": "92c635361c4ad3f4b8188c5e449831d6a3ef4c5aa1d852a5e59f7bd3fffb7e23"
+    },
+    "src/agent/runtime.js": {
+      "ids": [
+        "places.list",
+        "todos.changes",
+        "todos.context"
+      ],
+      "reason": "Session methods, change log sequence and sources, describe projection and point.",
+      "sha256": "c28d8b1e8fe998d49eb9e829f9c7c8abfea8dcd448a5b148bf85ae2a3820bf01"
+    },
+    "package-lock.json": {
+      "ids": [
+        "technology.react"
+      ],
+      "reason": "Installed React and Vite versions.",
+      "sha256": "8adcded684c20b04c83dfa53972b7f312e5dd605c2599f51d69a5f1bfbaf1193"
+    }
+  }
+}

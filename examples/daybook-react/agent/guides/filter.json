@@ -1,0 +1,31 @@
+{
+  "build": "daybook-react-0.1.0",
+  "entry": {
+    "id": "guides.filter",
+    "kind": "guide",
+    "scope": "instance",
+    "summary": "Switch the list filter with the filter bar.",
+    "related": [
+      "todos.filter",
+      "places.list"
+    ],
+    "steps": [
+      {
+        "instruction": "Choose {filter} above the list.",
+        "observe": "{filter} is selected.",
+        "target": {
+          "control": "list.filter"
+        },
+        "action": "press"
+      },
+      {
+        "instruction": "The list now shows {filter} tasks.",
+        "observe": "Only matching rows are listed.",
+        "target": {
+          "control": "list.filter"
+        },
+        "action": "show"
+      }
+    ]
+  }
+}

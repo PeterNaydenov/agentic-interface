@@ -1,0 +1,18 @@
+.daybook-tasks * { box-sizing: border-box }
+.daybook-tasks ul { margin: 18px 0; background: white; border-radius: 17px; border: 1px solid #e0e5df; box-shadow: 0 3px 8px #18312a04; padding: 0 22px }
+.daybook-tasks li { display: flex; align-items: center; justify-content: space-between; min-height: 62px; gap: 15px; padding: 13px 0 }
+.daybook-tasks li + li { border-top: 1px solid #edf0eb }
+.daybook-tasks label { display: flex; align-items: center; gap: 15px; cursor: pointer; min-width: 0; flex: 1 }
+.daybook-tasks .title { overflow-wrap: anywhere; white-space: pre-wrap }
+.daybook-tasks input[type=checkbox] { width: 21px; height: 21px; appearance: none; margin: 0; border: 1.6px solid #aebcb5; border-radius: 50%; cursor: pointer; flex: none }
+.daybook-tasks input[type=checkbox]:hover { border-color: #225747 }
+.daybook-tasks input:checked { background: #518672; border-color: #518672 }
+.daybook-tasks input:checked::after { content: ''; display: block; width: 9px; height: 5px; transform: rotate(-45deg); border: solid white; border-width: 0 0 2px 2px; margin: 4px }
+.daybook-tasks input:checked + span { color: #7a857f; text-decoration: line-through }
+.daybook-tasks .due { font-size: 13px; color: #63726b; white-space: nowrap }
+.daybook-tasks .due:not(:empty)::before { content: ''; display: inline-block; margin-right: 7px; width: 11px; height: 10px; border: 1px solid; border-top-width: 3px; border-radius: 3px; vertical-align: -1px }
+.daybook-tasks .empty { padding: 55px 0; text-align: center; color: #657369 }
+@media (max-width: 680px) {
+  .daybook-tasks ul { padding: 0 14px }
+  .daybook-tasks label { gap: 10px }
+}

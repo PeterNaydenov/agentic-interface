@@ -1,0 +1,42 @@
+{
+  "build": "daybook-react-0.1.0",
+  "entry": {
+    "id": "guides.setCompleted",
+    "kind": "guide",
+    "scope": "instance",
+    "summary": "Complete or reopen a task with its checkbox.",
+    "related": [
+      "todos.setCompleted",
+      "places.list"
+    ],
+    "steps": [
+      {
+        "instruction": "Choose All so the task is visible.",
+        "observe": "All is selected. Skipped when the task is already visible.",
+        "target": {
+          "control": "list.filter",
+          "values": {
+            "filter": "All"
+          }
+        },
+        "action": "press"
+      },
+      {
+        "instruction": "Select this task's checkbox.",
+        "observe": "The checkbox shows the requested state once the save finishes.",
+        "target": {
+          "control": "list.taskCheckbox"
+        },
+        "action": "press"
+      },
+      {
+        "instruction": "{title} is saved in the requested state.",
+        "observe": "The row shows the saved state.",
+        "target": {
+          "control": "list.taskCheckbox"
+        },
+        "action": "show"
+      }
+    ]
+  }
+}
