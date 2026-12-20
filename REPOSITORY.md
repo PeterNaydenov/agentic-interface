@@ -5,7 +5,7 @@ checking generated resources, running the Daybook example and calling its
 session from code. For what Agentic Interface is and how to use it, start
 with the [README](README.md).
 
-**0.1.0** · 20 December 2026 · [MIT](LICENSE) · [Changes](CHANGELOG.md) · [Migration guide](MIGRATION.md)
+**0.2.0** · 20 December 2026 · [MIT](LICENSE) · [Changes](CHANGELOG.md) · [Migration guide](MIGRATION.md)
 
 Start with [a URL](#use-an-app-by-url), [a blank project](#start-a-blank-project), [an existing app](#add-to-an-existing-project),
 [Daybook in the browser](#try-daybook) or [a Node process](#run-without-a-browser).
@@ -35,16 +35,21 @@ app that copied the skills.
 | `skills/agentic-interface` | Creation skill, schema, checker, guide presenter | None. The checker uses `ajv` from the project it checks. |
 | `skills/use-agentic-interface` | Operating skill and host scripts | None. Node 24+ built-ins only. |
 | [`examples/daybook`](examples/daybook/README.md) | Daybook app, its Node runner (`node/`) and tests (`tests/`) | Its own, in `examples/daybook/package.json` |
+| [`examples/daybook-react`](examples/daybook-react/README.md) | The same app in plain React 19, made agent-ready by a fresh agent from the skills alone | Its own |
+| [`examples/benchmark`](examples/benchmark/README.md) | Builds both apps and compares size, load, memory, interactions and agent operations | Its own (Playwright) |
 
-The root `package.json` only holds scripts that forward to the example.
+The root `package.json` only holds scripts that forward to the examples.
 
-| From the root | Runs in `examples/daybook` |
+| From the root | Runs |
 | --- | --- |
-| `npm run setup` | `npm ci`: install Daybook's dependencies |
-| `npm run dev` | Start the development server |
-| `npm run build`, `npm run preview` | Check, build and serve the production build |
+| `npm run setup` | `npm ci` in `examples/daybook` |
+| `npm run setup:all` | `npm ci` in all three example projects |
+| `npm run dev` | Daybook's development server |
+| `npm run build`, `npm run preview` | Check, build and serve Daybook's production build |
 | `npm run check` | Validate Daybook's knowledge files and evidence |
-| `npm test` | Build and run all tests |
+| `npm test` | Build Daybook and run its tests |
+| `npm run test:react` | Build the React version and run its tests |
+| `npm run bench` | Run the benchmark, for example `npm run bench -- --compare results/<run>.json` |
 
 Arguments pass through, for example `npm run dev -- --port 5180` or
 `npm run check -- --record`.
