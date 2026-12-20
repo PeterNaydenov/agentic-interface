@@ -1,8 +1,8 @@
 {
   "libraries": {
-    "@peter.naydenov/morph": "4.0.0",
-    "@peter.naydenov/vite-plugin-morph": "0.7.1",
-    "@peter.naydenov/data-pool": "2.4.1",
+    "@peter.naydenov/morph": "4.1.0",
+    "@peter.naydenov/vite-plugin-morph": "0.8.0",
+    "@peter.naydenov/data-pool": "2.5.0",
     "@peter.naydenov/shortcuts": "4.2.0",
     "ask-for-promise": "3.2.2"
   },
@@ -28,7 +28,7 @@
         "views.todoList",
         "technology.daybook"
       ],
-      "sha256": "adba9589b1622ef16853ed0bb6224ca751b0ce30fc1625680b5f257b938103ea"
+      "sha256": "541c653ced27508ed18cf00835074ebef172378545ba707843073350ddf4be32"
     },
     "node_modules/@peter.naydenov/data-pool/skills/data-pool/SKILL.md": {
       "reason": "Data Pool reads and update observation",
@@ -36,7 +36,7 @@
         "todos.items",
         "technology.daybook"
       ],
-      "sha256": "b05c8482941d122a7bfe1c3fa68cdfabd9ffce43fdc1ed75e0accde2a0bcd5e2"
+      "sha256": "e63b8e2498ca66ee62479055fbe47f6c82bf84fbb491d2bf470f63f00dc7a971"
     },
     "node_modules/@peter.naydenov/shortcuts/skills/shortcuts/SKILL.md": {
       "reason": "Shortcuts contexts for list and editor keys",
@@ -51,7 +51,7 @@
       "ids": [
         "technology.daybook"
       ],
-      "sha256": "28a3dc228c8011399a789d0121b1dfed49bcc63f77179ebe86fdab93d9643685"
+      "sha256": "7ba3af32f6335d3ffb21c52e5af923fb1973e8549264c86ec6fd5c706f6853b7"
     },
     "server.js": {
       "reason": "Local HTTP mapping, revision stream and loopback checks",
@@ -88,7 +88,7 @@
         "todos.context",
         "todos.moveToTop"
       ],
-      "sha256": "93395f32cb3f616faf515c6ccc0c8f71058927b8ad92d7dc61c102e081e0dc95"
+      "sha256": "fcf61df313931bdd1ec061d361113dd194ead8f8bb5d4259ec9b585537f5e415"
     },
     "src/model.js": {
       "reason": "Field validation, filter semantics and UTC dates",
@@ -134,7 +134,7 @@
         "todos.context",
         "todos.moveToTop"
       ],
-      "sha256": "fdb500bbb06a377ec289062b886e048cf73e479d1edb6a92658c00064e87f58e"
+      "sha256": "fecb4a186a065bbf2b25c1f6fb2479859f05898c41281deb3043e55e7ba156fb"
     },
     "src/TodoForm.morph": {
       "reason": "Title and Save control",
@@ -181,7 +181,7 @@
         "todos.context",
         "todos.moveToTop"
       ],
-      "sha256": "7ec8343eb46950b1bf81b5fc6479a6a777e4a41acb9c370cf72d8dd32f6988ff"
+      "sha256": "34cd560c911f218e419ea9eb694a048630de8e4667bf7013b4fbda1432633b9f"
     },
     "agent/guides.js": {
       "reason": "Visible evidence and submission correlation",
@@ -199,7 +199,7 @@
         "views.todoRow",
         "todos.setDueDate"
       ],
-      "sha256": "e60bae942f2db173d14b5a9a110f712737378c642c1a4ba30a7d3f30fe74042b"
+      "sha256": "8ed9cd26a1ecd95af9b425357b61fec3ad69461baa75c62e31319bf77369f277"
     },
     "src/task-list.css": {
       "reason": "Scoped styles shared with live rows",
@@ -281,7 +281,7 @@
         "todos.moveAfter",
         "todos.setDueDate"
       ],
-      "sha256": "236a97548f21c2210807e21de39d8417ba67dfcca5b4d5a5150a7b323fe62db2"
+      "sha256": "b0d98f759cf57320d8ae66e5ced0053e5acfcc8931cc3088d2ef1d73b7c685f2"
     },
     "../../skills/use-agentic-interface/scripts/call.mjs": {
       "reason": "Private local transport, pinned socket lookup before dispatch and timing",
@@ -290,7 +290,7 @@
         "todos.create",
         "todos.filter"
       ],
-      "sha256": "5f5f5171603e4e109df05dcf429e22bfacd48a2a1cefc325ef8b22189a99d62f"
+      "sha256": "c9c847a8a329588247c07477e81b0e87f3a3b72ed33f892c0b30f0ab1ad8fc06"
     },
     "src/provision.js": {
       "reason": "Independent browser grant and tab approval, reload, navigation and revocation and public catalog discovery",

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { check } from '../../../skills/agentic-interface/scripts/check.mjs'
+import { check, checkIndex } from '../../../skills/agentic-interface/scripts/check.mjs'
 import { weekly } from '../agent/runtime.js'
 import Ajv from 'ajv'
 import formats from 'ajv-formats'
@@ -152,6 +152,25 @@ test('a catalog with hundreds of entries validates and projects to a bounded ind
   assert(index.entries.length > 400)
   assert(Buffer.byteLength(JSON.stringify(index)) < 1024 * 1024)
   t.diagnostic('400 extra entries checked and projected in ' + (performance.now() - started).toFixed(0) + ' ms')
+})
+
+test('the built public index matches its schema and its revision hashes the content', (t) => {
+  const file = fixture(t)
+  const built = JSON.parse(readFileSync('dist/.well-known/agentic-interface.json'))
+  write(file, built)
+  assert.equal(checkIndex(file), built.entries.length)
+  const { revision, ...rest } = built
+  for (const [change, expected] of [
+    [(doc) => { doc.summary += ' changed' }, /Revision does not match/],
+    [(doc) => { doc.entries[0].binding = 'private' }, /additional properties/],
+    [(doc) => { doc.entries.push({ ...doc.entries[0] }) }, /Duplicate ID/],
+    [(doc) => { doc.entries.find((e) => e.kind === 'operation').schema = {} }, /must NOT be valid|not/]
+  ]) {
+    const doc = structuredClone({ ...rest, revision })
+    change(doc)
+    write(file, doc)
+    assert.throws(() => checkIndex(file), expected)
+  }
 })
 
 test('UTC week includes Monday, excludes next Monday, undated and completed items', () => {

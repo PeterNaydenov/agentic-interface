@@ -205,10 +205,12 @@ test('one direct batch saves three changes and shows only the final list', async
   })
   await button(page, 'New todo').click()
   await page.getByLabel('Title').fill('Keep my draft')
+  // One update pass: every DOM change of the batch lands in a single
+  // observer callback, with no intermediate list in between.
   await page.evaluate(() => {
     window.renders = 0
-    new MutationObserver((records) => window.renders += records.length)
-      .observe(document.querySelector('#list'), { childList: true })
+    new MutationObserver(() => window.renders++)
+      .observe(document.querySelector('#list'), { childList: true, subtree: true })
   })
   const { value, timing } = await timedCall(url, tab, 'run', 'todos.setCompletedMany',
     { titles, completed: true, filter: 'Completed' }, 'direct')

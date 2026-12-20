@@ -1,8 +1,8 @@
 {
   "format": 1,
   "app": "daybook",
-  "appVersion": "0.1.0",
-  "build": "daybook-0.1.0",
+  "appVersion": "0.2.0",
+  "build": "daybook-0.2.0",
   "summary": "Manage the personal todo list. Read current tasks or ask for guided steps. Use saved IDs to distinguish duplicate titles.",
   "access": [
     {
@@ -1550,7 +1550,7 @@
     {
       "id": "technology.daybook",
       "kind": "technology",
-      "summary": "Data Pool 2.4.1 holds saved rows. Shortcuts 4.2.0 switches list and editor contexts. Morph 4.0.0 with vite-plugin-morph 0.7.1 renders full lists and the named rows placeholder for inserts and compact snapshots. The optional agent runtime uses ask-for-promise 3.2.2 to notify the local connection when a save settles.",
+      "summary": "Data Pool 2.5.0 in freeze mode holds saved rows: writes copy only changed records and reads share the frozen list. Shortcuts 4.2.0 switches list and editor contexts. Morph 4.1.0 with vite-plugin-morph 0.8.0 renders the full list on load and the named rows placeholder for inserts, compact snapshots and the rows a filter switch adds; rows already shown are kept. The optional agent runtime uses ask-for-promise 3.2.2 to notify the local connection when a save settles.",
       "related": [
         "places.list",
         "views.todoRow",

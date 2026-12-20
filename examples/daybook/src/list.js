@@ -26,7 +26,9 @@ async function request(method, input, timing, path = '') {
 }
 
 export function createList(render) {
-  const pool = dataPool()
+  // Freeze mode copies a write once and reuses its unchanged parts; reads share
+  // the frozen value. Nothing in Daybook changes data it reads.
+  const pool = dataPool({ freeze: true })
   const key = ['items', 'todos']
   const items = () => pool.get(key)
   let busy = false

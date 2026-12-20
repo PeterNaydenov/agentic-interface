@@ -1,6 +1,6 @@
 import { installProvisioner } from './provision.js'
 import { shortcuts, pluginKey } from '@peter.naydenov/shortcuts'
-import { due, taskRow, taskView } from './task-view.js'
+import { due, taskRow, taskRows, taskView } from './task-view.js'
 import TodoForm from './TodoForm.morph'
 import { filtered, matchesFilter } from './model.js'
 import { createList } from './list.js'
@@ -18,7 +18,8 @@ const filter = {
     const target = [...nav.children].find((button) => button.textContent === name)
     const items = list.items()
     if (!target || !items || name === filter.current()) return
-    renderRows(items, name)
+    // Keep the rows both views share. Only the difference is rendered.
+    reconcileRows(filtered(items, name))
     for (const button of nav.children) button.setAttribute('aria-pressed', button === target)
   }
 }
@@ -58,9 +59,8 @@ function render(changed, destination) {
     if (name === 'Completed') return
     const rows = element('#list ul')
     if (!rows) return renderRows(items, name)
-    const fragment = document.createDocumentFragment()
-    for (const item of changed.rows) fragment.append(taskRow(item))
-    rows.prepend(fragment)
+    // A batch of new tasks is one render, not one per task.
+    rows.prepend(...taskRows(changed.rows))
     return
   }
   if (changed.deletedIds) {
@@ -109,6 +109,7 @@ function updateRow(changed, items, name) {
 }
 
 // Reconcile by ID so an unrelated update preserves focus and text selection.
+// Existing rows are reused, missing rows are rendered together in one pass.
 function reconcileRows(visible) {
   const rows = element('#list ul')
   if (!rows || !visible.length) {
@@ -116,22 +117,33 @@ function reconcileRows(visible) {
     return
   }
   const byId = new Map([...rows.children].map((row) => [row.dataset.id, row]))
-  for (const [index, item] of visible.entries()) {
-    const row = byId.get(item.id) ?? taskRow(item)
-    byId.delete(item.id)
-    const title = row.querySelector('.title')
-    if (title.textContent !== item.title) title.textContent = item.title
-    const label = row.querySelector('.due')
-    const date = due(item.dueDate)
-    if (label.textContent !== date) label.textContent = date
-    row.querySelector('input').checked = item.completed
-    const before = rows.children[index] ?? null
-    if (row !== before) {
-      if (row.isConnected && rows.moveBefore) rows.moveBefore(row, before)
-      else rows.insertBefore(row, before)
+  const wanted = new Set(visible.map((item) => item.id))
+  for (const [id, row] of byId) {
+    if (!wanted.has(id)) {
+      row.remove()
+      byId.delete(id)
     }
   }
-  for (const row of byId.values()) row.remove()
+  const fresh = new Set(taskRows(visible.filter((item) => !byId.has(item.id))))
+  for (const row of fresh) byId.set(row.dataset.id, row)
+  let next = rows.firstElementChild
+  for (const item of visible) {
+    const row = byId.get(item.id)
+    if (!fresh.has(row)) {
+      const title = row.querySelector('.title')
+      if (title.textContent !== item.title) title.textContent = item.title
+      const label = row.querySelector('.due')
+      const date = due(item.dueDate)
+      if (label.textContent !== date) label.textContent = date
+      row.querySelector('input').checked = item.completed
+    }
+    if (row === next) {
+      next = row.nextElementSibling
+      continue
+    }
+    if (row.isConnected && rows.moveBefore) rows.moveBefore(row, next)
+    else rows.insertBefore(row, next)
+  }
 }
 
 function renderRows(items, name) {

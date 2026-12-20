@@ -1,6 +1,6 @@
 {
   "name": "daybook",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Sample Todo app made agent-ready with the agentic-interface skill",
@@ -16,13 +16,13 @@
     "node": "node node/main.js"
   },
   "dependencies": {
-    "@peter.naydenov/data-pool": "2.4.1",
-    "@peter.naydenov/morph": "4.0.0",
+    "@peter.naydenov/data-pool": "2.5.0",
+    "@peter.naydenov/morph": "4.1.0",
     "@peter.naydenov/shortcuts": "4.2.0",
     "ask-for-promise": "3.2.2"
   },
   "devDependencies": {
-    "@peter.naydenov/vite-plugin-morph": "0.7.1",
+    "@peter.naydenov/vite-plugin-morph": "0.8.0",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
     "playwright": "1.66.0",

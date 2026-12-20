@@ -19,8 +19,11 @@ function viewMatches(items, filter) {
     expected.every((item, index) => rows[index].dataset.id === item.id)
 }
 
+// Check the DOM only. Asking for styles or layout here would force the
+// browser to lay out the whole list inside the command, before its own frame.
 function filterVisible(filter, name) {
-  return filter.current() === name && !!document.querySelector('#list > *')?.getClientRects().length
+  const view = document.querySelector('#list > *')
+  return filter.current() === name && !!view && !view.closest('[hidden]')
 }
 
 // Every manifest binding has an implementation and every implementation is
