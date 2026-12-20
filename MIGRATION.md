@@ -4,6 +4,7 @@
 
 | Repository | Skill metadata | Resource format | Example build |
 | --- | --- | --- | --- |
+| 0.2.0 (2026-12-20) | 0.2.0 | 1 | daybook-0.2.0 |
 | 0.1.0 (2026-12-20) | 0.1.0 | 1 | daybook-0.1.0 |
 
 The repository and skill use semantic versions. Until 1.0, minor releases
@@ -12,6 +13,22 @@ integer `format` changes when existing readers cannot interpret the resources.
 The app's `build` identifies one compatible set of code and knowledge files.
 A change to a task's meaning or required inputs merits a new ID or an explicit
 migration for existing clients.
+
+## Updating to 0.2.0
+
+The resource format stays 1, so existing manifests and public indexes keep
+working. Replace both skill folders as a unit.
+
+- Hosts that use the operating skill's handshake now get
+  `{ connected: false, reason }` when the user declines, instead of an
+  exception. `call.mjs` adds `socketDirectory` to `not_connected`; tests that
+  compare that error exactly need the extra field.
+- Apps that offer the local tab connection can check their server against the
+  new [local-bridge reference](skills/agentic-interface/references/local-bridge.md).
+- Run `check.mjs --index` on your built public index. It now also verifies
+  that `revision` is the hash of the index content.
+- Review the new “cost per item” guidance and scaling check, especially for
+  lists that redraw fully on a filter or sort change.
 
 ## Starting with 0.1.0
 
