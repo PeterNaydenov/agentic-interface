@@ -6,7 +6,7 @@ The agent stops guessing from screenshots. It goes straight to the app's own
 actions, so tasks are fast and cheap, and it can still show you how to do
 them yourself in the real interface.
 
-**0.1.0** · 20 December 2026 · [MIT](LICENSE) · [Changes](CHANGELOG.md) · [Repository guide](REPOSITORY.md)
+**0.2.0** · 20 December 2026 · [MIT](LICENSE) · [Changes](CHANGELOG.md) · [Repository guide](REPOSITORY.md)
 
 ## The problem
 
@@ -202,6 +202,13 @@ npm run dev
 Then tell your agent “Connect to http://localhost:5173/”, approve the request
 in the app, and try the phrases from the table above.
 
+The same app also exists in plain React, in
+[`examples/daybook-react`](examples/daybook-react/README.md). A fresh agent
+made it agent-ready from the two skills alone, without seeing Daybook's agent
+code, and the same agents and scripts work with both. The
+[benchmark](examples/benchmark/README.md) compares the two stacks on size,
+load, memory, interactions and agent operations.
+
 ## Safe by design
 
 - **Knowledge is not access.** The published map only describes the app.
@@ -232,7 +239,10 @@ See [security and privacy](SECURITY.md) for details.
   the knowledge files contain and how an app answers an agent.
 - [Creation skill](skills/agentic-interface/SKILL.md) and
   [operating skill](skills/use-agentic-interface/SKILL.md).
-- [Daybook](examples/daybook/README.md), the example app.
+- [Daybook](examples/daybook/README.md), the example app, and its
+  [React version](examples/daybook-react/README.md).
+- [Benchmark](examples/benchmark/README.md) and its
+  [latest results](examples/benchmark/RESULTS.md).
 - [Changelog](CHANGELOG.md), [migration guide](MIGRATION.md) and
   [contributing](CONTRIBUTING.md).
 
